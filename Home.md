@@ -24,5 +24,15 @@ Before we proceed to explain the methodology in-depth, it is important to what i
 
 In our use case, we define unnatural reviews as reviews which do not have any predictable pattern that can be easily identified. They can be fake, written by a representative or they might show signs of manipulation (ReviewMeta, 2016).
 
+# 4. Datasets Required
+The dataset required for this use case are as shown in the table below:
+
+| Dataset  | Source |
+| ------------- | ------------- |
+| **Reviews**  | Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)  |
+| **Profiles**| Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)   |
+| **Product Information**  | Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)   |
+| **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  |
+
 # References
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
