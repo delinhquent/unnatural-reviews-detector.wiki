@@ -25,7 +25,6 @@ Before we proceed to explain the methodology in-depth, it is important to what i
 In our use case, we define unnatural reviews as reviews which do not have any predictable pattern that can be easily identified. They can be fake, written by a representative or they might show signs of manipulation (ReviewMeta, 2016).
 
 # 4. Datasets Required
-The dataset required for this use case are as shown in the table below:
 
 | Dataset  | Source |
 | ------------- | ------------- |
@@ -34,10 +33,10 @@ The dataset required for this use case are as shown in the table below:
 | **Product Information**  | Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)   |
 | **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  |
 
+The dataset required for this use case are as shown in the table above.
+
 # 5. Feature Engineering
 ## 5.1. Document Representation
-
-One of the features we would like to input into our model is the text of the reviews. Hence, we would need to convert the text into vector values and map it back to their respective documents. Below shows a table of the different document representation methods which we have tried, the remarks on why a document representation method was chosen or not.
 
 | Document Representation | Remarks | Chosen |
 | ------------- | ------------- | ------------- |
@@ -46,6 +45,26 @@ One of the features we would like to input into our model is the text of the rev
 | **GloVe**| Took too long to map vector values back to documents (Estimated duration to finish ~4 days)   | :negative_squared_cross_mark: |
 | **fastText**  | Took too long to map vector values back to documents (Estimated duration to finish ~4 days)   | :negative_squared_cross_mark: |
 | **Word2Vec**  | Took too long to map vector values back to documents (Estimated duration to finish ~4 days)  | :negative_squared_cross_mark: |
+
+One of the features we would like to input into our model is the text of the reviews. Hence, we would need to convert the text into vector values and map it back to their respective documents. Above table shows the different document representation methods which we have tried as well as the remarks on why a document representation method was chosen or not.
+
+## 5.2. Fake Features Framework
+
+```
+  ├── Review-Centric Features
+  │
+  │
+  ├── Reviewer-Centric Features
+  │   ├── Personal Information 
+  │   ├── Review Activity
+  │   └── Trust
+  │
+  └── Product-Centric Features
+```
+
+Other than using the reviews' text as features for our model, we followed frameworks from various researches to conduct feature engineering. One of the interesting frameworks which we have replicated was the **Fake Features Framework**. The idea of this framework is to capture contextual and behavioural features. It mainly used **review-centric**, **reviewer-centric** and **product-centric** features. The diagram above shows the structure as well as its components.
+
+
 
 # References
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
