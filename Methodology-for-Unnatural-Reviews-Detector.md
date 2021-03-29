@@ -51,6 +51,7 @@ One of the features we would like to input into our model is the text of the rev
 ## 5.2. Fake Features Framework
 
 ```
+Fake Features Framework
   ├── Review-Centric Features
   │
   │
