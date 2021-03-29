@@ -34,5 +34,18 @@ The dataset required for this use case are as shown in the table below:
 | **Product Information**  | Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)   |
 | **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  |
 
+# 5. Feature Engineering
+## 5.1. Document Representation
+
+One of the features we would like to input into our model is the text of the reviews. Hence, we would need to convert the text into vector values and map it back to their respective documents. Below shows a table of the different document representation methods which we have tried, the remarks on why a document representation method was chosen or not.
+
+| Document Representation | Remarks | Chosen |
+| ------------- | ------------- | ------------- |
+| **Doc2Vec**  | Each review is treated as a unique document  | :white_check_mark: |
+| **TFIDF**  | Importance of identifying important words to a document in a collection or corpus might not be useful for our solution  | :negative_squared_cross_mark: |
+| **GloVe**| Took too long to map vector values back to documents (Estimated duration to finish ~4 days)   | :negative_squared_cross_mark: |
+| **fastText**  | Took too long to map vector values back to documents (Estimated duration to finish ~4 days)   | :negative_squared_cross_mark: |
+| **Word2Vec**  | Took too long to map vector values back to documents (Estimated duration to finish ~4 days)  | :negative_squared_cross_mark: |
+
 # References
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
