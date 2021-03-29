@@ -6,6 +6,7 @@ The scope of the use case is to develop a model to sift out reviews that see
 
 A scoring algorithm is then used to assign each review an impact score. The aim of such a scoring algorithm is to help users to quickly prioritize which reviews should they investigate or take actions against based on its severity (could be in terms of money or brand).
 
+
 # 2. Methodology of Use Case
 ## 2.1. Summarized Methodology before Use Case
 Data is scrapped using scrapy and can be found via [my teammate's github repository](https://github.com/fatberryz/amazonreviews). After getting the data from Amazon, the data are preprocessed via the [base data generator](https://github.com/junronglau/base-data-generator) where common, basic preprocessing methods are performed before processing in this use case.
@@ -14,3 +15,14 @@ Data is scrapped using scrapy and can be found via [my teammate's github reposit
 ![Summarized Diagram of Use Case's Methodology](https://dl.dropboxusercontent.com/s/gu64aavt4jh5o8h/summarized_methodology.PNG?dl=0)
 
 The above diagram shows a summarized methodology for this use case. After getting the processed data from the [base data generator](https://github.com/junronglau/base-data-generator), we would conduct feature engineering to help our model to sift out unnatural reviews. As we do not have the ground truth for our dataset, we will need to do labelling before we can train our model. Lastly, we will then assess the impact each reviews has to the business.
+
+
+# 3. Definition of Unnatural Reviews
+![Fake Reviews](https://dl.dropboxusercontent.com/s/7867yg2w2ms1h2b/fact_reviews.jpg?dl=0)
+
+Before we proceed to explain the methodology in-depth, it is important to what is an unnatural review. 
+
+In our use case, we define unnatural reviews as reviews which do not have any predictable pattern that can be easily identified. They can be fake, written by a representative or they might show signs of manipulation (ReviewMeta, 2016).
+
+# References
+ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
