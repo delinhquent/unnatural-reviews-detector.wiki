@@ -120,7 +120,36 @@ For this use case, a rule-based approach was used to manually label the dataset.
 
 Out of 80,000 records which we have scrapped from Amazon, we only managed to label 1,900 of them as natural or unnatural reviews. About 76% of the 1,900 records are labelled as natural while the remaining 24% are labelled as unnatural.
 
-# 7. Train Model
+# 7. Identifying Unnatural Reviews
+## 7.1. Anomaly Detection Models
+| Type of Model | sklearn | PyOD |
+| ------------- | ------------- | ------------- |
+| Outlier Ensembles | Isolation Forest  | Isolation Forest |
+| Proximity-Based | Local Outlier Factor  | Local Outlier Factor |
+| Proximity-Based |   | Histogram-based Outlier Detection |
+| Probabilistic-Based |  | Copula Based Outlier Detector |
+| Boundary-Based |  | One-Class Support Vector Machine |
+
+Various anomaly detection models were experimented from sklearn & [Python Outlier Detection (PyOD)](https://github.com/yzhao062/pyod). All features which have been engineered are used and normalized before fitting into the respective models. More details about the models experimented can be found in the [Anomaly Detection Models](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Anomaly-Detection-Models) page.
+
+## 7.2. Motivation for Using Anomaly Detection Models
+In the business world, the application of these techniques to fraud detection is of a special interest, driven by the great losses companies endure because of such fraudulent activities (A. Vasarhely & Issa, 2011).
+Furthermore, the hypothesis is that anomalies only occur very rarely in the data, and their features differ from the normal instances significantly. Similar to the outliers in Gaussian distribution where anomalies are the data points which are far away from the mean of the population. A subfield of machine learning focused on this problem is referred to as one-class classification (Zhang, 2020).
+
+## 7.3. Model Pipeline
+![Model Pipeline ](https://dl.dropboxusercontent.com/s/cszkw16bfhxs6c8/model_pipeline.png?dl=0)
+
+Above diagram shows how the dataset is being fitted into the model for training.
+
+1) The dataset should consists of both labelled (Unnatural & Natural) & unlabelled reviews.
+2) The dataset would be split into training and testing data. The training data should only contain Natural reviews and only a small portion of the training data would be used as test dataset for evaluation. This is to allow the model to be trained to identify patterns of natural reviews.
+3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabelled data.
+
+
+## 7.4. Baseline Model Performance
+![Baseline Model Performance ](https://dl.dropboxusercontent.com/s/nxcpvh3cvwj1cdm/baseline_model_evaluation.png?dl=0)
+
+Based on our model’s result, our best baseline model is the One-Class SVM. It achieved the F1 of 0.22, Precision of 0.29 & Recall of 0.19. We understand that this results is unsatisfactory and are trying to find ways to improve the score. We are hoping to at least achieve an F1 Score of 0.6
 
 
 # References
