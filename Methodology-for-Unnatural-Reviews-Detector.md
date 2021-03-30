@@ -112,9 +112,13 @@ One of the key challenge for this use case is the absence of a ground of truth t
 |1. | Same reviews posted on the **same** product but from **different** users on the same day | If they are verified purchase, have helpful votes >= 10 & user’s ranking in Amazon is high |
 |2. | Same reviews posted on **different** products but from the **same** user on the same day | Verify if they should be unnatural reviews (Screenshot below) |
 
-For this use case, a rule-based approach was used to label the dataset. The rules can be seen from the above table. Unnatural reviews are defined as the same reviews being posted on the same product but from different users on the same day or the same reviews being posted on different products but from the same user on the same day. Natural reviews are verified purchases, have more than or equals to 10 helpful votes & the users have a high ranking in Amazon. However, there is still a need to check whether these natural reviews should be labelled as unnatural reviews instead as shown in the screenshot below and boxed in red. Although they have met our criteria of being a **natural review**, they should be labelled as **unnatural review**.
+For this use case, a rule-based approach was used to manually label the dataset. The rules can be seen from the above table. Unnatural reviews are defined as the same reviews being posted on the same product but from different users on the same day or the same reviews being posted on different products but from the same user on the same day. Natural reviews are verified purchases, have more than or equals to 10 helpful votes & the users have a high ranking in Amazon. However, there is still a need to check whether these natural reviews should be labelled as unnatural reviews instead as shown in the screenshot below and boxed in red. Although they have met our criteria of being a **natural review**, they should be labelled as **unnatural review**.
 
 ![Examples of Dataset (Labelled) ](https://dl.dropboxusercontent.com/s/fdj87xplqzwxbax/labelling_dataset_example.png?dl=0)
+
+![Distributions of Labels ](https://dl.dropboxusercontent.com/s/2mtv7924iag7t6z/labels_distribution.png?dl=0)
+
+Out of 80,000 records which we have scrapped from Amazon, we only managed to label 1,900 of them as natural or unnatural reviews. About 76% of the 1,900 records are labelled as natural while the remaining 24% are labelled as unnatural.
 
 # 7. Train Model
 
