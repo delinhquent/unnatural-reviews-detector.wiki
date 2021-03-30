@@ -47,8 +47,7 @@
 | Feature | Description |
 | ------------- | ------------- |
 | Reviewer Ease Score | To measure a reviewer's easiness to please we look at all of their past reviews and calculate their average rating. This is called the Ease Score. The higher a reviewer's Ease Score is, the easier they are to please. |
-| Content Similarity between Product Description and Review | If a reviewer's reviews are similar to the product description, this may be an
-indicator of review spam. |
+| Content Similarity between Product Description and Review | If a reviewer's reviews are similar to the product description, this may be an indicator of review spam. |
 | Average Review Length | The average length of the reviewer's reviews.  |
 
 # Product-Centric Features
