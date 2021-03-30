@@ -80,7 +80,7 @@ Reviewer-Centric features consider information related to how users behave in a 
 | Features | Definition |
 | ------------- | ------------- |
 | **Brand Repeaters**  | have reviewed more than one product by L’Oréal (ReviewMeta, 2016a) |
-| **Brand Loyalists**| Ohave written multiple reviews, of which 50% or more are for L’Oréal. (ReviewMeta, 2016a) |
+| **Brand Loyalists**| have written multiple reviews, of which 50% or more are for L’Oréal (ReviewMeta, 2016a) |
 | **Brand Monogamists**  | have reviewed multiple products but all of them are for L’Oréal (ReviewMeta, 2016a)  |
 | **One-Hit Wonders**  | users who have written one review (ReviewMeta, 2016e) |
 | **Single-Day Reviewers**  | users who have posted multiple reviews but have posted all of them in a single day (ReviewMeta, 2016e) |
@@ -161,7 +161,7 @@ Previously, the model was only trained with 1,900 records. Therefore, there migh
 
 To avoid introducing more human biasness into the model, Synthetic Minority Oversampling TEchnique (SMOTE) was used as a data augmentation technique to create more training samples for the model. This has proven to be effective as various number of training samples were created and experimented. 
 
-**[Explain what is SMOTE]**
+SMOTE is a technique in which the minority class is over-sampled by creating 'synthetic' examples rather than by over-sampling with replacement. Synthetic examples are generated in a less application-specific manner, by operating in “feature space” rather than 'data space' (V. Chawla, W. Bowyer, O. Hall & W. Philip, 2002).
 
 Based on the diagram above, 20,000 training samples would be required to train a good and effective model. 
 
@@ -218,5 +218,7 @@ ReviewMeta. (2016). ReviewMeta Analysis Test: Sample Reviews - ReviewMeta Blog. 
 ReviewMeta. (2016). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/suspicious-reviewers/
 
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
+
+V. Chawla, N., W. Bowyer, K., O. Hall, L., & W. Philip, K. (2002). SMOTE: Synthetic Minority Over-sampling Technique [Ebook]. Retrieved from https://arxiv.org/pdf/1106.1813.pdf
 
 Zhang, K. (2020). How to Detect Fake Online Reviews using Machine Learning | ScoreData. Retrieved 30 March 2021, from https://scoredata.com/how-to-detect-fake-online-reviews-using-machine-learning-2/
