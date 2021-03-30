@@ -79,8 +79,8 @@ Reviewer-Centric features consider information related to how users behave in a 
 #### 5.2.2.1. Personal Information
 | Features | Definition |
 | ------------- | ------------- |
-| **Brand Repeaters **  | have reviewed more than one product by L’Oréal (ReviewMeta, 2016a) |
-| **Brand Loyalists **| Ohave written multiple reviews, of which 50% or more are for L’Oréal. (ReviewMeta, 2016a) |
+| **Brand Repeaters**  | have reviewed more than one product by L’Oréal (ReviewMeta, 2016a) |
+| **Brand Loyalists**| Ohave written multiple reviews, of which 50% or more are for L’Oréal. (ReviewMeta, 2016a) |
 | **Brand Monogamists**  | have reviewed multiple products but all of them are for L’Oréal (ReviewMeta, 2016a)  |
 | **One-Hit Wonders**  | users who have written one review (ReviewMeta, 2016e) |
 | **Single-Day Reviewers**  | users who have posted multiple reviews but have posted all of them in a single day (ReviewMeta, 2016e) |
