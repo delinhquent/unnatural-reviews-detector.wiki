@@ -107,7 +107,14 @@ Product-Centric features are information relating to product information such as
 # 6. Labelling Dataset
 One of the key challenge for this use case is the absence of a ground of truth that could be used to compare against. Several researchers solved this problem by employing a manual assessment approach to create a ground of truth labeled dataset. A research has also shown that it is difficult for a human to judge whether a review is unnatural or not (Ott, Cardie & T. Hancock, 2013). However, this research is done based on a review-centric approach only. To mitigate this, other researchers carried out their manual assessment approaches by integrating all dimensions (Pieper, 2016).
 
-For this use case, a rule-based approach was used to label the dataset.
+|  | Unnatural Reviews | Natural Reviews |
+| ------------- | ------------- | ------------- |
+|1. | Same reviews posted on the **same** product but from **different** users on the same day | If they are verified purchase, have helpful votes >= 10 & user’s ranking in Amazon is high |
+|2. | Same reviews posted on **different** products but from the **same** user on the same day | Verify if they should be unnatural reviews (Screenshot below) |
+
+For this use case, a rule-based approach was used to label the dataset. The rules can be seen from the above table. Unnatural reviews are defined as the same reviews being posted on the same product but from different users on the same day or the same reviews being posted on different products but from the same user on the same day. Natural reviews are verified purchases, have more than or equals to 10 helpful votes & the users have a high ranking in Amazon. However, there is still a need to check whether these natural reviews should be labelled as unnatural reviews instead as shown in the screenshot below and boxed in red. Although they have met our criteria of being a **natural review**, they should be labelled as **unnatural review**.
+
+![Examples of Dataset (Labelled) ](https://dl.dropboxusercontent.com/s/fdj87xplqzwxbax/labelling_dataset_example.png?dl=0)
 
 # 7. Train Model
 
