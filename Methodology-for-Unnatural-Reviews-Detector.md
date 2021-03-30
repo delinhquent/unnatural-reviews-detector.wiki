@@ -22,7 +22,7 @@ The above diagram shows a summarized methodology for this use case. After gettin
 
 Before we proceed to explain the methodology in-depth, it is important to what is an unnatural review. 
 
-In this use case, unnatural reviews are reviews which do not have any predictable pattern that can be easily identified. They can be fake, written by a representative or they might show signs of manipulation (ReviewMeta, 2016). The goal of such unnatural reviews is to misguide the review readers. Unnatural reviews can be classified into three categories, untruthful reviews, brand reviews and non-reviews. Untruthful reviews are involved in
+In this use case, unnatural reviews are reviews which do not have any predictable pattern that can be easily identified. They can be fake, written by a representative or they might show signs of manipulation (ReviewMeta, 2016f). The goal of such unnatural reviews is to misguide the review readers. Unnatural reviews can be classified into three categories, untruthful reviews, brand reviews and non-reviews. Untruthful reviews are involved in
 promoting or demoting false reputation of the particular target product. The content of untruthful reviews may contain statement about different features of product. Brand reviews are posted to assault the product provider, manufacturer or distributor. Content of non-reviews is irrelevant to
 product on which the review is posted. Content of non-reviews may contain question-answers or advertisements (Kumar & Khattak, 2018).
 
@@ -66,19 +66,48 @@ Fake Features Framework
 
 Other than using the reviews' text as features for the model, frameworks from various researches were followed and replicated for feature engineering. The **Fake Features Framework** was one of such interesting frameworks. The main idea of this framework is to capture contextual and behavioral features (Kumar & Khattak, 2018) by helping to organize and characterize feature. It considers information from both the user (personal profile, reviewing activity, trusting information and social interactions) and elements from the review (review text) (Barbado, Araque & A. Iglesias, 2019). It mainly used **review-centric**, **reviewer-centric** and **product-centric** features. The diagram above shows the structure as well as its components.
 
+For the full list of features engineered, please visit the [Fake Features Framework](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework) page. Below are some interesting examples for each of the features.
+
 ### 5.2.1. Review-Centric Features
+![Examples of Review-Centric Features](https://dl.dropboxusercontent.com/s/cuez0hursti15ih/review_centric_features.png?dl=0)
+
+Review-centric features refer to information relating to the review such as length of review and sentiment analysis (Barbado, Araque & A. Iglesias, 2019). Reviews are also evaluated if they are incentivized or are written based on a sample. An example of incentivized reviews would be “I have received this product for a discount in exchange for my honest review” (ReviewMeta, 2016b). How we identify sample reviews are based on the word, “sample” (ReviewMeta, 2016d). The reason why such features are engineered is because these reviews are not as credible as they are not written based on the reviewers’ authentic experience.
 
 ### 5.2.2. Reviewer-Centric Features
+Reviewer-Centric features consider information related to how users behave in a social network (Barbado, Araque & A. Iglesias, 2019). This features has 3 sub-components, personal, review activity & trust. 
+
 #### 5.2.2.1. Personal Information
+| Features | Definition |
+| ------------- | ------------- |
+| **Brand Repeaters **  | have reviewed more than one product by L’Oréal (ReviewMeta, 2016a) |
+| **Brand Loyalists **| Ohave written multiple reviews, of which 50% or more are for L’Oréal. (ReviewMeta, 2016a) |
+| **Brand Monogamists**  | have reviewed multiple products but all of them are for L’Oréal (ReviewMeta, 2016a)  |
+| **One-Hit Wonders**  | users who have written one review (ReviewMeta, 2016e) |
+| **Single-Day Reviewers**  | users who have posted multiple reviews but have posted all of them in a single day (ReviewMeta, 2016e) |
+
+This is the first component of the reviewer-centric features, personal information. Personal information refers to the information related to the reviewers' profile, such as the self description written by the user (Barbado, Araque & A. Iglesias, 2019). Other examples of personal information are the ranking & badges found in the reviewers' profiles on Amazon. Features such as whether they are Brand Repeaters, Brand Loyalists, Brand Monogamists, One-Hit Wonders & Single-Day Reviewers are also included. The definitions of these features can be found in ReviewMeta.com. These features can quickly give us a sensing of the reviewers’ characteristic which might also contribute to whether a review is unnatural. For example, single-day reviewers are less credible because they haven’t shown a long term commitment to the reviewing platform. This lack of long-term commitment may be indicative that the reviewer is posting biased reviews (ReviewMeta, 2016e).  
+
 #### 5.2.2.2. Review Activity
+![Examples of Reviewer-Centric Features (Review Activity)](https://dl.dropboxusercontent.com/s/0brjdk1ykvbsosd/reviewer_centric_features%28review_activity%29.png?dl=0)
+
+This is the second component of the reviewer-centric features, the Review Activity which is related to the way the user posts his reviews (Barbado, Araque & A. Iglesias, 2019) like number of verified reviews and number of reviews posted. In this example, we can see that the distribution of verified reviews are normally distributed across the reviewers, centering about 7 and 12 verified reviews. This might increase the credibility of the reviews which was posted by the user as the user has been verified in purchasing the product
+
 #### 5.2.2.3. Credibility/Trust
+![Examples of Reviewer-Centric Features (Trust)](https://dl.dropboxusercontent.com/s/1u01gldju39az1l/reviewer_centric_features%28trust%29.png?dl=0)
+
+This is the last component of the review-centric features, trust. Trust aims at pointing out inconsistencies or abnormal behavior in the user review activity (Barbado, Araque & A. Iglesias, 2019) like how similarity between the review posted and the product’s information. We also engineered a feature called Reviewer Ease Score as shown above. This is done by calculating the average rating from the reviewers’ past reviews. The higher the score, the easier to please the reviewer. In the screenshot shown in the right, we can observe that this reviewer always post a 1-star review. This indicates that this reviewer is difficult to please. Hence, the reviews which this reviewer has posted might not be trustable (ReviewMeta, 2016c). 
+
 
 ### 5.2.3. Product-Centric Features
+![Examples of Product-Centric Features](https://dl.dropboxusercontent.com/s/0vbkk68kq7p4ifj/product_centric_features.png?dl=0)
+
+Product-Centric features are information relating to product information such as name, price and description (Kumar & Khattak, 2018). Other features such as looking into the distribution of One-Hit Wonder for each product are also included. For example,  if a product has a high percentage of One-Hit Wonders, it might indicate that there is review manipulation occurring (ReviewMeta, 2016e).
+
 
 # 6. Labelling Dataset
 One of the key challenge for this use case is the absence of a ground of truth that could be used to compare against. Several researchers solved this problem by employing a manual assessment approach to create a ground of truth labeled dataset. A research has also shown that it is difficult for a human to judge whether a review is unnatural or not (Ott, Cardie & T. Hancock, 2013). However, this research is done based on a review-centric approach only. To mitigate this, other researchers carried out their manual assessment approaches by integrating all dimensions (Pieper, 2016).
 
-
+For this use case, a rule-based approach was used to label the dataset.
 
 # 7. Train Model
 
