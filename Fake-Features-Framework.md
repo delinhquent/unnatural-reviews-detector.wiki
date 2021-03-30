@@ -2,8 +2,7 @@
 | Feature | Description |
 | ------------- | ------------- |
 | Verified Review | For reviews which are verified, 1 will be assigned. Else, 0. |
-| Review Length | The number of words in the review. Depending on the reviewer, very short or very long review texts may be indicators of
-unnatural reviews. |
+| Review Length | The number of words in the review. Depending on the reviewer, very short or very long review texts may be indicators of unnatural reviews. |
 | Incentivized Review | Evaluate whether the reviewer is writing the review because he/she is receiving a free or discounted product.  |
 | Sample Review | Identify if the review is written based on a sample by using the word, "sample". |
 | Sentiment Analysis of Decoded Text vs Rating | Sentiment Score was obtained from the the Vadar Sentiment Analysis. On its own, it carries no meaning. Hence, the sentiment score is compared against the rating of the review. |
