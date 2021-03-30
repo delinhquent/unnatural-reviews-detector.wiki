@@ -126,9 +126,9 @@ Out of 80,000 records which we have scrapped from Amazon, we only managed to lab
 | ------------- | ------------- | ------------- |
 | Outlier Ensembles | Isolation Forest  | Isolation Forest |
 | Proximity-Based | Local Outlier Factor  | Local Outlier Factor |
-| Proximity-Based |   | Histogram-based Outlier Detection |
-| Probabilistic-Based |  | Copula Based Outlier Detector |
-| Boundary-Based |  | One-Class Support Vector Machine |
+| Proximity-Based | N/A  | Histogram-based Outlier Detection |
+| Probabilistic-Based | N/A  | Copula Based Outlier Detector |
+| Boundary-Based | N/A | One-Class Support Vector Machine |
 
 Various anomaly detection models were experimented from sklearn & [Python Outlier Detection (PyOD)](https://github.com/yzhao062/pyod). All features which have been engineered are used and normalized before fitting into the respective models. More details about the models experimented can be found in the [Anomaly Detection Models](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Anomaly-Detection-Models) page.
 
@@ -141,6 +141,7 @@ Furthermore, the hypothesis is that anomalies only occur very rarely in the data
 
 Above diagram shows how the dataset is being fitted into the model for training.
 
+To summarized, the steps taken to train and evaluate the models are as follows:
 1) The dataset should consists of both labelled (Unnatural & Natural) & unlabelled reviews.
 2) The dataset would be split into training and testing data. The training data should only contain Natural reviews and only a small portion of the training data would be used as test dataset for evaluation. This is to allow the model to be trained to identify patterns of natural reviews.
 3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabelled data.
@@ -149,10 +150,55 @@ Above diagram shows how the dataset is being fitted into the model for training.
 ## 7.4. Baseline Model Performance
 ![Baseline Model Performance ](https://dl.dropboxusercontent.com/s/nxcpvh3cvwj1cdm/baseline_model_evaluation.png?dl=0)
 
-Based on our model’s result, our best baseline model is the One-Class SVM. It achieved the F1 of 0.22, Precision of 0.29 & Recall of 0.19. We understand that this results is unsatisfactory and are trying to find ways to improve the score. We are hoping to at least achieve an F1 Score of 0.6
+After training and evaluating all the models mentioned in [Section 7.1.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#71-anomaly-detection-models), we analyzed the results.
+
+Based on the result, the best baseline model is the One-Class Support Vector Machine (OCSVM). It achieved an F1 of 0.22, Precision of 0.29 & Recall of 0.19. The results were unsatisfactory and there is a need to improve the score. Since OCSVM has the best performance out all of the models, efforts to improve the score were focused to this model.
+
+## 7.4. Final Model Performance
+![Final Model Performance ](https://dl.dropboxusercontent.com/s/807h05ox9oxasi1/final_model_evaluation.png?dl=0)
+
+Previously, the model was only trained with 1,900 records. Therefore, there might be a lack of training samples for the model to learn more about the pattern. Using the same rules shared in [Section 6.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#6-labelling-dataset), 100 more records were labelled. The model was then re-trained has an improved F1 score of 0.38. 
+
+To avoid introducing more human biasness into the model, Synthetic Minority Oversampling TEchnique (SMOTE) was used as a data augmentation technique to create more training samples for the model. This has proven to be effective as various number of training samples were created and experimented. 
+
+**[Explain what is SMOTE]**
+
+Based on the diagram above, 20,000 training samples would be required to train a good and effective model. 
+
+# 8. Impact Scoring Algorithm
+| Category | Heuristic | Description |
+| ------------- | ------------- | ------------- |
+| Review-Centric | Recency of Review  | The more recent the review is, the higher the score. |
+| Review-Centric | Model’s Confidence of Review being Unnatural  | A weighted score of the model’s confidence towards its output. |
+| Review-Centric | Number of Helpful Votes | The higher the helpful votes for the review, the higher the score. |
+| Reviewer-Centric | Suspicious Score of Reviewer | Reviewers who are neither a brand repeater, loyalist or monogamists. They would be even more suspicious if they tend to post more than 1 reviews in a single day or has never written a verified purchaser review or has deleted reviews in their history. |
+| Reviewer-Centric | Number of Unnatural Reviews Detected over Total Reviews Posted | The higher the proportion of fake reviews posted by reviewer, the more suspicious the reviewer is. |
+
+The aim of this impact scorer algorithm is to help users to quickly prioritize which reviews should they investigate or take actions against based on its severity. Therefore, a set of heuristics can be used to assess the impact. The heuristic can be divided into two categories, review-centric & reviewer-centric. 
+
+An example of a review-centric heuristic would be to account for the recency of the reviews. A more recent review would have a higher score than a review which is posted 1 year ago in this heuristic. Number of helpful votes is another heuristics which can be used because if a review has lots of helpful votes, it might be seen as credible by other users. However, if the model determines that the review is fake, it would have a huge impact for L'Oréal.
+
+This set of heuristics can be changed depending on what the business values and businesses could also assign weights to this heuristics if they find a heuristic to be more important than the other.
+
+# 9. Interesting Finding & Recommendation
+To be filled...
+
+# 10. Error Analysis
+To be filled...
+
+# 11. Gap Analysis
+To be filled...
+
+# 12. Future Work
+To be filled...
+
+# 13. Conclusion
+To be filled...
 
 
 # References
+A. Vasarhely, M., & Issa, H. (2011). Application of Anomaly Detection Techniques to Identify Fraudulent Refunds [Ebook]. Retrieved from https://poseidon01.ssrn.com/delivery.php?ID=115120071099086011079064110101098081006040072045048074065007107125072118119111002029030006032052005113101001109110074092028105021043008005016104107031126017098115102028065038094080109102003080001068084116019027100088095087002110067084091067113096009067&EXT=pdf&INDEX=TRUE
+
 Barbado, R., Araque, O., & A. Iglesias, C. (2019). A Framework for Fake Review Detection in Online Consumer Electronics Retailers [Ebook] (p. 2). Universidad Politecnica de Madrid. Retrieved from https://arxiv.org/pdf/1903.12452.pdf
 
 Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Contextual Features [Ebook] (pp. 17, 18). Islamabad, Pakistan: Quaid-i-Azam University. Retrieved from https://arxiv.org/pdf/2003.00807.pdf
@@ -161,14 +207,16 @@ Ott, M., Cardie, C., & T. Hancock, J. (2013). Negative Deceptive Opinion Spam [E
 
 Pieper, A. (2016). Detecting Review Spam on Amazon with ReviewAlarm [Ebook] (p. 4). Netherlands: University of Twente. Retrieved from https://essay.utwente.nl/70037/1/Pieper_BA_BMS.pdf
 
-ReviewMeta. (2016a). ReviewMeta Analysis Test: Brand Repeats - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/brand-repeats/
+ReviewMeta. (2016). ReviewMeta Analysis Test: Brand Repeats - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/brand-repeats/
 
-ReviewMeta. (2016b). ReviewMeta Analysis Test: Incentivized Reviews - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/incentivized-reviews/
+ReviewMeta. (2016). ReviewMeta Analysis Test: Incentivized Reviews - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/incentivized-reviews/
 
-ReviewMeta. (2016c). ReviewMeta Analysis Test: Reviewer Ease - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/reviewer-ease/
+ReviewMeta. (2016). ReviewMeta Analysis Test: Reviewer Ease - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/reviewer-ease/
 
-ReviewMeta. (2016d). ReviewMeta Analysis Test: Sample Reviews - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/sample-reviews/
+ReviewMeta. (2016). ReviewMeta Analysis Test: Sample Reviews - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/sample-reviews/
 
-ReviewMeta. (2016e). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/suspicious-reviewers/
+ReviewMeta. (2016). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/suspicious-reviewers/
 
-ReviewMeta. (2016f). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
+ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
+
+Zhang, K. (2020). How to Detect Fake Online Reviews using Machine Learning | ScoreData. Retrieved 30 March 2021, from https://scoredata.com/how-to-detect-fake-online-reviews-using-machine-learning-2/
