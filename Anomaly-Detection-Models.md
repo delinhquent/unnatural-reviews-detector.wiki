@@ -9,10 +9,28 @@ One-Class Classification refers to fitting a model on the 'normal' data and pred
 
 # Anomaly Detection Models
 ## Isolation Forest
+![Isolation Forest ](https://dl.dropboxusercontent.com/s/qlt9nwz2ckk7xqq/isolation_forest.png?dl=0)
+
+Isolation forest is similar to random forest where the tree structures are created to isolate anomalies that are both few in number and different in the feature space. It is an outlier ensembles model. Isolated examples have a relatively short depth in the trees, whereas normal data is less isolated and has a greater depth in the trees. It does not employ any distance or density measure (Brownlee, 2020).
 
 ## Local Outlier Factor
+![One-Class Classification ](https://dl.dropboxusercontent.com/s/8j6xk3x9q92ahh1/local_outlier_factor.png?dl=0)
+
+Local Outlier Factor is a proximity-based model. It computes the local density deviation of a given data point with respect to its neighbors. It considers samples that have a substantially lower density than their neighbors as outliers (scikit, n.d.).
+
 ## Histogram-based Outlier Detection
+![One-Class Classification ](https://dl.dropboxusercontent.com/s/ii3auevgj33h7aa/histogram_based.jpg?dl=0)
+
+Histogram-based Outlier Detection is a proximity-based model. It assumes feature independence & calculates the degree of outlyingness by building histograms (sklearn). It uses an univariate histogram for each single feature. It uses different mathematical formula for different data type.
+Categorical Data - Simple counting
+Numerical Data - (1) Static bin width or (2) Dynamic bin width
+
+
 ## Copula Based Outlier Detector
+![One-Class Classification ](https://dl.dropboxusercontent.com/s/arm15c2fu0eqv73/one_class_classification.jpg?dl=0)
+
 ## One-Class Support Vector Machine
+![One-Class Classification ](https://dl.dropboxusercontent.com/s/arm15c2fu0eqv73/one_class_classification.jpg?dl=0)
+
 
 # References
