@@ -121,4 +121,14 @@ Ott, M., Cardie, C., & T. Hancock, J. (2013). Negative Deceptive Opinion Spam [E
 
 Pieper, A. (2016). Detecting Review Spam on Amazon with ReviewAlarm [Ebook] (p. 4). Netherlands: University of Twente. Retrieved from https://essay.utwente.nl/70037/1/Pieper_BA_BMS.pdf
 
-ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
+ReviewMeta. (2016a). ReviewMeta Analysis Test: Brand Repeats - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/brand-repeats/
+
+ReviewMeta. (2016b). ReviewMeta Analysis Test: Incentivized Reviews - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/incentivized-reviews/
+
+ReviewMeta. (2016c). ReviewMeta Analysis Test: Reviewer Ease - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/reviewer-ease/
+
+ReviewMeta. (2016d). ReviewMeta Analysis Test: Sample Reviews - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/sample-reviews/
+
+ReviewMeta. (2016e). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/suspicious-reviewers/
+
+ReviewMeta. (2016f). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
