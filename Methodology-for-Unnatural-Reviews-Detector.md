@@ -191,10 +191,15 @@ The above diagram shows the wordcloud of the results from the models against the
 From the above wordclouds, there is no distinctive or specific words used by the users across the reviews as there are a lot of common words ('use, 'skin', 'like' and 'feel') being observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews.
 
 # 11. Gap Analysis
-To be filled...
+Labelling > SMOTE. LABELLING > PU LEARNING
+https://core.ac.uk/download/pdf/234644969.pdf
 
 # 12. Future Work
-To be filled...
+CHANGE SMOTE TO PU LEARNING. 
+https://core.ac.uk/download/pdf/234644969.pdf
+
+USE CONTEXTUAL EMBEDDINGS
+https://www.aclweb.org/anthology/P19-1398.pdf
 
 # 13. Conclusion
 To be filled...
