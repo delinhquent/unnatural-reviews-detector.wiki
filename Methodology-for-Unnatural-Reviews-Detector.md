@@ -186,13 +186,17 @@ To be filled...
 # 10. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
 
-The above diagram shows the wordcloud of the results from the models against the actual label. The wordclouds are arranged in according to their True Positive, False Positive, False Negative & True Negative.
+The above diagram shows the word cloud of the results from the models against the actual label. The word clouds are arranged in according to their True Positive, False Positive, False Negative & True Negative.
 
-From the above wordclouds, there is no distinctive or specific words used by the users across the reviews as there are a lot of common words ('use, 'skin', 'like' and 'feel') being observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews.
+From the above digram, there is no distinctive or specific words used by the users across the reviews as a lot of common words ('use, 'skin', 'like' and 'feel') can be observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews.
+
+This could be caused by how advanced bots has become as it is becoming more increasingly difficult to differentiate from humans. Researchers from University of Chicago has managed to train a bot to write fake reviews and was proven difficult for human to distinguish which reviews are written by the bot or actual humans. This highlights how easily these systems are able to mimic human in writing reviews (Yao, Viswanath, Cryan, Zheng & Y. Zhao, 2017).
+
 
 # 11. Gap Analysis
-Labelling > SMOTE. LABELLING > PU LEARNING
-https://core.ac.uk/download/pdf/234644969.pdf
+Due to the nature of the problem, it is costly and time-consuming to rely on human labour to detect unnatural reviews. Due to time-constraint and limited resources available, the dataset is currently labelled using one or two rules on whether it is natural or not. As such, the evaluation may not be the most accurate as there is minimal domain knowledge being applied when labelling the dataset. This might lead to labelling the dataset wrongly. 
+
+Domain experts and a comprehensive set of rules could be used if time and resource permits. For example, Anna-Theres Pieper recruited two business students from the University of Twente with experience in online shopping to act as human judges. They are then instructed to identify natural or unnatural reviews based on signals or decision rules which were provided to them during the research. It is also important to note that the human judges should only treat these signals as a help for making the labeling decision. They should get a complete picture of the reviewer and base their decision on a combination of the different signals and their personal, intuitive judgment. For example, a person who always writes first reviews (S3) could be a lead user. However, if his/her reviews are additionally very short, display a one-sided opinion and are non-verified purchases, it might be an unnatural review. To add on, an inter-evaluator agreement between the judges could be included to make a final decision on the labels by using Cohen’s Kappa which also acted as a quality indicator for the proposed manual assessment approach (Pieper, 2016). 
 
 # 12. Future Work
 CHANGE SMOTE TO PU LEARNING. 
@@ -214,7 +218,7 @@ Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Cont
 
 Ott, M., Cardie, C., & T. Hancock, J. (2013). Negative Deceptive Opinion Spam [Ebook] (p. 3). Cornell University. Retrieved from https://www.aclweb.org/anthology/N13-1053.pdf
 
-Pieper, A. (2016). Detecting Review Spam on Amazon with ReviewAlarm [Ebook] (p. 4). Netherlands: University of Twente. Retrieved from https://essay.utwente.nl/70037/1/Pieper_BA_BMS.pdf
+Pieper, A. (2016). Detecting Review Spam on Amazon with ReviewAlarm [Ebook] (pp. 4, 6). Netherlands: University of Twente. Retrieved from https://essay.utwente.nl/70037/1/Pieper_BA_BMS.pdf
 
 ReviewMeta. (2016). ReviewMeta Analysis Test: Brand Repeats - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/brand-repeats/
 
