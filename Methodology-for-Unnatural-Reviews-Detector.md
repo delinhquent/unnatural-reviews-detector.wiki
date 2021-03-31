@@ -184,7 +184,9 @@ This set of heuristics can be changed depending on what the business values and 
 To be filled...
 
 # 10. Error Analysis
-To be filled...
+![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
+
+From the above wordclouds, there is no distinctive or specific words used by the users for natural or unnatural reviews as lots of common words such as, 'use, 'skin', 'like' and 'feel', can be observed. These common words might have introduced noises into the model which could contribute to the misclassification of the reviews.
 
 # 11. Gap Analysis
 To be filled...
