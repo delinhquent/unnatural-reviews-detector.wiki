@@ -143,8 +143,8 @@ Above diagram shows how the dataset is being fitted into the model for training.
 
 To summarized, the steps taken to train and evaluate the models are as follows:
 1) The dataset should consists of both labelled (Unnatural & Natural) & unlabelled reviews.
-2) The dataset would be split into training and testing data. The training data should only contain Natural reviews and only a small portion of the training data would be used as test dataset for evaluation. This is to allow the model to be trained to identify patterns of natural reviews.
-3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabelled data.
+2) The dataset would be split into training and testing data. The training data should only contain information about one class and only a small portion of the training data would be used as test dataset for evaluation. This is to allow the model to be trained to identify patterns of that one class. In this use case, data points from the natural reviews are fitted into the model. Hence, when a new data point is introduced to the model, and if that data point does not belong to the training class, it will be classified as 'anomaly' or 'outlier'.
+3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabelled data. F1 score, recall and precision are used as evaluation metrics.
 
 
 ## 7.4. Baseline Model Performance
@@ -186,7 +186,9 @@ To be filled...
 # 10. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
 
-From the above wordclouds, there is no distinctive or specific words used by the users for natural or unnatural reviews as lots of common words such as, 'use, 'skin', 'like' and 'feel', can be observed. These common words might have introduced noises into the model which could contribute to the misclassification of the reviews.
+The above diagram shows the wordcloud of the results from the models against the actual label. The wordclouds are arranged in according to their True Positive, False Positive, False Negative & True Negative.
+
+From the above wordclouds, there is no distinctive or specific words used by the users across the reviews as there are a lot of common words ('use, 'skin', 'like' and 'feel') being observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews.
 
 # 11. Gap Analysis
 To be filled...
