@@ -181,7 +181,24 @@ An example of a review-centric heuristic would be to account for the recency of 
 This set of heuristics can be changed depending on what the business values and businesses could also assign weights to this heuristics if they find a heuristic to be more important than the other.
 
 # 9. Interesting Finding & Recommendation
-To be filled...
+## 9.1. Interesting Insight
+After obtaining the outputs from the model, there might be some sort of connections between reviewers. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (65,930 reviewers), there is a need to reduce the number of reviewers before generating the network.
+
+![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
+Reviewers who has posted more than 1 unnatural reviews as deemed by the model were retained. This narrows down the number of reviewers to 56,367. FraudEagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to another if they have 2 or more products in common. 
+[**What is FraudEagle**]
+
+![Reviewers Network ](https://dl.dropboxusercontent.com/s/hmf4d1huj4o1aa8/suspicious_reviewers_network.png?dl=0)
+From the above diagram, there are 3 reviewers who have high betweenness centrality in the network (Refer to Blue Dot in the network). [**What is betweeness centrality**]. These reviewers also seems to be acting as sort of "bridges" between different clusters of other reviewers. These 3 reviewers might be "real" reviewers.
+
+![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/sz98bavs5ksjmmi/suspicious_reviewers_clusters_characteristics.png?dl=0)
+Taking a look into the reviewers in the clusters, most of them are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These reviewers might be "fake" or botter accounts.
+
+## 9.2. Recommendations
+Some recommendations of actions which can be taken could be to report these reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews.
+https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen.
+
+
 
 # 10. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
