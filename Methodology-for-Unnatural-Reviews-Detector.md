@@ -155,9 +155,11 @@ After training and evaluating all the models mentioned in [Section 7.1.](https:/
 Based on the result, the best baseline model is the One-Class Support Vector Machine (OCSVM). It achieved an F1 of 0.22, Precision of 0.29 & Recall of 0.19. The results were unsatisfactory and there is a need to improve the score. Since OCSVM has the best performance out all of the models, efforts to improve the score were focused to this model.
 
 ## 7.4. Final Model Performance
-![Final Model Performance ](https://dl.dropboxusercontent.com/s/807h05ox9oxasi1/final_model_evaluation.png?dl=0)
+![Full Overview of Labels ](https://dl.dropboxusercontent.com/s/ne6bjwldfy4thx2/labels_distribution_full.png?dl=0)
 
-Previously, the model was only trained with 1,900 records. Therefore, there might be a lack of training samples for the model to learn more about the pattern. Using the same rules shared in [Section 6.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#6-labelling-dataset), 100 more records were labelled. The model was then re-trained has an improved F1 score of 0.38. 
+Previously, the model was only trained with 1,900 records. The above diagram shows the full distribution of the labels used for the dataset. Around 3% of the entire dataset is labelled so there might be a lack of training samples for the model to learn more about the pattern. Using the same rules shared in [Section 6.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#6-labelling-dataset), 100 more records were labelled. The model was then re-trained has an improved F1 score of 0.38. 
+
+![Final Model Performance ](https://dl.dropboxusercontent.com/s/807h05ox9oxasi1/final_model_evaluation.png?dl=0)
 
 To avoid introducing more human biasness into the model, Synthetic Minority Oversampling TEchnique (SMOTE) was used as a data augmentation technique to create more training samples for the model. This has proven to be effective as various number of training samples were created and experimented. 
 
