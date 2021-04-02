@@ -152,16 +152,16 @@ To summarized, the steps taken to train and evaluate the models are as follows:
 
 After training and evaluating all the models mentioned in [Section 7.1.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#71-anomaly-detection-models), we analyzed the results.
 
-| Model | F1 | Precision | Recall |
-| ------------- | ------------- | ------------- | ------------- |
-| Isolation Forest (sklearn) |  0.04 | 0.22 | 0.02 |
-| Local Outlier Factor (sklearn) |  0.14 | 0.25 | 0.1 |
-| Copula Based Outlier Detector (PYoD) | 0.15 | 0.29 | 0.1 |
-| Histogram-based Outlier Detection (PYoD) |  0.14 | 0.27 | 0.1 |
-| Isolation Forest (PYoD) |  0.09 | 0.23 | 0.05 |
-| Local Outlier Factor (PYoD) | 0.18  | 0.25 | 0.14 |
-| One-Class Support Vector Machine (PYoD) | 0.23 | 0.29 | 0.19 |
-
+| Model | F1 | Precision | Recall | Execution Time |
+| ------------- | ------------- | ------------- | ------------- |------------- |
+| Isolation Forest (sklearn) |  0.04 | 0.22 | 0.02 | 00:17:58 |
+| Local Outlier Factor (sklearn) |  0.14 | 0.25 | 0.1 | 00:42:21 |
+| Copula Based Outlier Detector (PYoD) | 0.15 | **0.29** | 0.1 | 00:38:27 |
+| Histogram-based Outlier Detection (PYoD) |  0.14 | 0.27 | 0.1 | 00:08:42 |
+| Isolation Forest (PYoD) |  0.09 | 0.23 | 0.05 | 00:18:32 |
+| Local Outlier Factor (PYoD) | 0.18  | 0.25 | 0.14 | 00:42:45 |
+| One-Class Support Vector Machine (PYoD) | **0.23** | **0.29** | **0.19** | 00:22:04 |
+ 
 Based on the result, the best baseline model is the One-Class Support Vector Machine (OCSVM). It achieved an F1 of 0.22, Precision of 0.29 & Recall of 0.19. The results were unsatisfactory and there is a need to improve the score. Since OCSVM has the best performance out all of the models, efforts to improve the score were focused to this model.
 
 ## 7.4. Final Model Performance
@@ -177,14 +177,14 @@ To avoid introducing more human biasness into the model, Synthetic Minority Over
 
 SMOTE is a technique in which the minority class is over-sampled by creating 'synthetic' examples rather than by over-sampling with replacement. Synthetic examples are generated in a less application-specific manner, by operating in “feature space” rather than 'data space' (V. Chawla, W. Bowyer, O. Hall & W. Philip, 2002).
 
-| Training Sample Size | F1 | Precision | Recall |
-| ------------- | ------------- | ------------- | ------------- |
-| 1,900 |  0.23 | 0.29 | 0.19 |
-| 2,000 |  0.379 | 0.369 | 0.390 |
-| 20,000 | 0.712 | 0.776 | 0.657 |
-| 40,000 |  0.715 | 0.772 | 0.667 |
-| 80,000 |  0.714 | 0.769 | 0.667 |
-| 100,000 | 0.716  | 0.770 | 0.67 |
+| Training Sample Size | F1 | Precision | Recall | Execution Time |
+| ------------- | ------------- | ------------- | ------------- |------------- |
+| 1,900 |  0.23 | 0.29 | 0.19 | 00:22:04 | 
+| 2,000 |  0.379 | 0.369 | 0.390 | 00:36:06 |
+| 20,000 | 0.712 | **0.776** | 0.657 | 01:04:15 |
+| 40,000 |  0.715 | 0.772 | 0.667 | 01:10:42 |
+| 80,000 |  0.714 | 0.769 | 0.667 | 02:40:48 |
+| 100,000 | **0.716**  | 0.770 | **0.67** | 03:17:18 |
 
 A range of training sample size were created and experimented with the model (20,000, 40,000, 80,000 and 100,000). Based on the diagram above, 20,000 training samples would be required to train a good and effective model as there are no significant changes in F1, Precision and Recall score as we gradually increased the training sample size
 
