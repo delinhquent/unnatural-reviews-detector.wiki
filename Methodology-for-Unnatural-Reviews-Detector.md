@@ -9,7 +9,7 @@ A scoring algorithm is then used to assign each review an impact score. The 
 
 # 2. Methodology of Use Case
 ## 2.1. Summarized Methodology before Use Case
-Data is scrapped using scrapy and can be found via [my teammate's github repository](https://github.com/fatberryz/amazonreviews). After getting the data from Amazon, the data are preprocessed via the [base data generator](https://github.com/junronglau/base-data-generator) where the common and basic preprocessing methods are performed before being used in this use case.
+Data is scrapped using scrapy and can be found via [my teammate's GitHub repository](https://github.com/fatberryz/amazonreviews). After getting the data from Amazon, the data are preprocessed via the [base data generator](https://github.com/junronglau/base-data-generator) where the common and basic preprocessing methods are performed before being used in this use case.
 
 ## 2.2. Summarized Methodology for Use Case
 ![Summarized Diagram of Use Case's Methodology](https://dl.dropboxusercontent.com/s/gu64aavt4jh5o8h/summarized_methodology.PNG?dl=0)
@@ -30,9 +30,9 @@ product on which the review is posted. Content of non-reviews may contain questi
 
 | Dataset  | Source |
 | ------------- | ------------- |
-| **Reviews**  | Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)  |
-| **Profiles**| Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)   |
-| **Product Information**  | Obtained from [Teammate's github repository](https://github.com/fatberryz/amazonreviews)   |
+| **Reviews**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)  |
+| **Profiles**| Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   |
+| **Product Information**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   |
 | **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  |
 
 All of the datasets are scrapped via the Amazon.com platform. They are mainly obtained using [my teammate's github repository](https://github.com/fatberryz/amazonreviews) as mentioned above. Details of the dataset required for this use case are as shown in the table above.
@@ -142,9 +142,9 @@ Furthermore, the hypothesis is that anomalies only occur very rarely in the data
 Above diagram shows how the dataset is being fitted into the model for training.
 
 To summarized, the steps taken to train and evaluate the models are as follows:
-1) The dataset should consists of both labelled (Unnatural & Natural) & unlabelled reviews.
+1) The dataset should consists of both labelled (Unnatural & Natural) & unlabeled reviews.
 2) The dataset would be split into training and testing data. The training data should only contain information about one class and only a small portion of the training data would be used as test dataset for evaluation. This is to allow the model to be trained to identify patterns of that one class. In this use case, data points from the natural reviews are fitted into the model. Hence, when a new data point is introduced to the model, and if that data point does not belong to the training class, it will be classified as 'anomaly' or 'outlier'.
-3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabelled data. F1 score, recall and precision are used as evaluation metrics.
+3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabeled data. F1 score, recall and precision are used as evaluation metrics.
 
 
 ## 7.4. Baseline Model Performance
@@ -157,15 +157,17 @@ Based on the result, the best baseline model is the One-Class Support Vector Mac
 ## 7.4. Final Model Performance
 ![Full Overview of Labels ](https://dl.dropboxusercontent.com/s/ne6bjwldfy4thx2/labels_distribution_full.png?dl=0)
 
-Previously, the model was only trained with 1,900 records. The above diagram shows the full distribution of the labels used for the dataset. Around 3% of the entire dataset is labelled so there might be a lack of training samples for the model to learn more about the pattern. Using the same rules shared in [Section 6.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#6-labelling-dataset), 100 more records were labelled. The model was then re-trained has an improved F1 score of 0.38. 
+Previously, the model was only trained with 1,900 records. The above diagram shows the full distribution of the labels used for the dataset. Around 3% of the entire dataset is labelled so there might be a lack of training samples for the model to learn more about the pattern. Using the same rules shared in [Section 6.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#6-labelling-dataset), 100 more records were labelled. The model was then re-trained has an improved F1 score of 0.38. This shows that the training size might be too small and was not a true representative of the feature distribution of the dataset.
 
 ![Final Model Performance ](https://dl.dropboxusercontent.com/s/807h05ox9oxasi1/final_model_evaluation.png?dl=0)
 
 To avoid introducing more human biasness into the model, Synthetic Minority Oversampling TEchnique (SMOTE) was used as a data augmentation technique to create more training samples for the model. This has proven to be effective as various number of training samples were created and experimented. 
 
+![Full Overview of Labels ](https://dl.dropboxusercontent.com/s/qhp00fadr4u9sop/smote.png?dl=0)
+
 SMOTE is a technique in which the minority class is over-sampled by creating 'synthetic' examples rather than by over-sampling with replacement. Synthetic examples are generated in a less application-specific manner, by operating in “feature space” rather than 'data space' (V. Chawla, W. Bowyer, O. Hall & W. Philip, 2002).
 
-A range of training samples were created and was experimented with the model (20,000, 40,000, 80,000 and 100,000). Based on the diagram above, 20,000 training samples would be required to train a good and effective model. 
+A range of training sample size were created and experimented with the model (20,000, 40,000, 80,000 and 100,000). Based on the diagram above, 20,000 training samples would be required to train a good and effective model as there are no significant changes in F1, Precision and Recall score as we gradually increased the training sample size
 
 # 8. Impact Scoring Algorithm
 | Category | Heuristic | Description |
@@ -208,7 +210,7 @@ Some recommendations of actions which can be taken could be to report these revi
 
 The above diagram shows the word cloud of the results from the models against the actual label. The word clouds are arranged in according to their True Positive, False Positive, False Negative & True Negative.
 
-From the above digram, there is no distinctive or specific words used by the users across the reviews as a lot of common words ('use, 'skin', 'like' and 'feel') can be observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews.
+From the above diagram, there is no distinctive or specific words used by the users across the reviews as a lot of common words ('use, 'skin', 'like' and 'feel') can be observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews.
 
 This could be caused by how advanced bots has become as it is becoming more increasingly difficult to differentiate from humans. Researchers from University of Chicago has managed to train a bot to write fake reviews and was proven difficult for human to distinguish which reviews are written by the bot or actual humans. This highlights how easily these systems are able to mimic human in writing reviews (Yao, Viswanath, Cryan, Zheng & Y. Zhao, 2017).
 
@@ -216,14 +218,19 @@ This could be caused by how advanced bots has become as it is becoming more incr
 # 11. Gap Analysis
 Due to the nature of the problem, it is costly and time-consuming to rely on human labour to detect unnatural reviews. Due to time-constraint and limited resources available, the dataset is currently labelled using one or two rules on whether it is natural or not. As such, the evaluation may not be the most accurate as there is minimal domain knowledge being applied when labelling the dataset. This might lead to labelling the dataset wrongly. 
 
-Domain experts and a comprehensive set of rules could be used if time and resource permits. For example, Anna-Theres Pieper recruited two business students from the University of Twente with experience in online shopping to act as human judges. They are then instructed to identify natural or unnatural reviews based on signals or decision rules which were provided to them during the research. It is also important to note that the human judges should only treat these signals as a help for making the labeling decision. They should get a complete picture of the reviewer and base their decision on a combination of the different signals and their personal, intuitive judgment. For example, a person who always writes first reviews (S3) could be a lead user. However, if his/her reviews are additionally very short, display a one-sided opinion and are non-verified purchases, it might be an unnatural review. To add on, an inter-evaluator agreement between the judges could be included to make a final decision on the labels by using Cohen’s Kappa which also acted as a quality indicator for the proposed manual assessment approach (Pieper, 2016). 
+Domain experts and a comprehensive set of rules could be used if time and resource permits. For example, Anna-Theres Pieper recruited two business students from the University of Twente with experience in online shopping to act as human judges. They are then instructed to identify natural or unnatural reviews based on signals or decision rules which were provided to them during the research. It is also important to note that the human judges should only treat these signals as a help for making the labeling decision. They should get a complete picture of the reviewer and base their decision on a combination of the different signals and their personal, intuitive judgment. For example, a person who always writes first reviews could be a lead user. However, if his/her reviews are additionally very short, display a one-sided opinion and are non-verified purchases, it might be an unnatural review. To add on, an inter-evaluator agreement between the judges could be included to make a final decision on the labels by using Cohen’s Kappa which also acted as a quality indicator for the proposed manual assessment approach (Pieper, 2016). 
 
 # 12. Future Work
-CHANGE SMOTE TO PU LEARNING. 
-https://core.ac.uk/download/pdf/234644969.pdf
+## 12.1. Positive-Unlabeled Learning instead of SMOTE
+Instead of doing SMOTE to increase our training sample size as mentioned in [Section 7.4.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#74-final-model-performance), Positive-Unlabeled Learning can be used. Positive-Unlabeled Learning have been studied in the recent year to reduce the human effort of labeling the negative training examples. All positive and unlabeled learning methods work in two steps. The first step is to fine out reliable negative examples from set of unlabeled examples and the second step is to construct the classifier from positive examples and the extracted reliable negative example from step 1. However, all of the methods differ from each other in the way how they extract the reliable negative examples and the classifier used for training (Vishwakarma, 2015).
+
+This method might be more accurate as compared to SMOTE as SMOTE creates 'synthetic' data points which might also skew the accuracy of the model.
 
 USE CONTEXTUAL EMBEDDINGS
-https://www.aclweb.org/anthology/P19-1398.pdf
+## 12.2. Self-Attentive, Multi-Context Embeddings
+Instead of using [Doc2Vec](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#51-document-representation), Self-Attentive, Multi-Context embeddings such as Context Vector Data Description (CVDD) can be used. As seen in [Section 10.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#10-error-analysis), although the model is able to achieve a decent F1 score of 0.716, it is still difficult to understand which words in the review helps the model to differentiate between natural and unnatural review. This might indicate that there could be some contextual pattern which helps the model to differentiate these reviews. Therefore, CVDD could be used.
+
+CVDD builds upon word embedding models to learn multiple sentence representations that capture multiple semantic contexts via the self-attention mechanism. Modeling multiple contexts enables the model to perform contextual anomaly detection of sentences and phrases with respect to the multiple themes and concepts present in an unlabeled text corpus. These contexts in combination with the self-attention weights can make results highly interpretable (Ruff, Zemlyanskiy, Vandermeulen, Schnake & Kloft, 2019).
 
 # 13. Conclusion
 To be filled...
@@ -234,7 +241,13 @@ A. Vasarhely, M., & Issa, H. (2011). Application of Anomaly Detection Techniques
 
 Barbado, R., Araque, O., & A. Iglesias, C. (2019). A Framework for Fake Review Detection in Online Consumer Electronics Retailers [Ebook] (p. 2). Universidad Politecnica de Madrid. Retrieved from https://arxiv.org/pdf/1903.12452.pdf
 
+Dalpiaz, H. (2020). Combatting Fake Reviews on Amazon - Marketplace Strategy. Retrieved 2 April 2021, from https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen
+
+Golbeck, J. (2015). Introduction to Social Media Investigation. Retrieved 2 April 2021, from https://www.sciencedirect.com/topics/computer-science/betweenness-centrality
+
 Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Contextual Features [Ebook] (pp. 17, 18). Islamabad, Pakistan: Quaid-i-Azam University. Retrieved from https://arxiv.org/pdf/2003.00807.pdf
+
+L. Akoglu, R. Chandy, & C. Faloutsos. (2013). Opinion fraud detection in online reviews by network effects [Ebook]. Retrieved from https://www.researchgate.net/publication/279905898_Opinion_fraud_detection_in_online_reviews_by_network_effects
 
 Ott, M., Cardie, C., & T. Hancock, J. (2013). Negative Deceptive Opinion Spam [Ebook] (p. 3). Cornell University. Retrieved from https://www.aclweb.org/anthology/N13-1053.pdf
 
@@ -252,6 +265,11 @@ ReviewMeta. (2016). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta 
 
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
 
+Ruff, L., Zemlyanskiy, Y., Vandermeulen, R., Schnake, T., & Kloft, M. (2019). Self-Attentive, Multi-Context One-Class Classification for Unsupervised Anomaly Detection on Text [Ebook]. Retrieved from https://www.aclweb.org/anthology/P19-1398.pdf
+
 V. Chawla, N., W. Bowyer, K., O. Hall, L., & W. Philip, K. (2002). SMOTE: Synthetic Minority Over-sampling Technique [Ebook]. Retrieved from https://arxiv.org/pdf/1106.1813.pdf
 
+Vishwakarma, A. (2015). Positive Unlabeled Learning Algorithm for One Class Classification of Social Text Stream with only very few Positive Training Samples [Ebook]. Bhopal, Madhya Pradesh, India: Technocrats Institute of Technology. Retrieved from https://core.ac.uk/download/pdf/234644969.pdf
+
+Yao, Y., Viswanath, B., Cryan, J., Zheng, H., & Y. Zhao, B. (2017). Automated Crowdturfing Attacks and Defenses in Online Review Systems [Ebook]. University of Chicago. Retrieved from https://arxiv.org/pdf/1708.08151.pdf
 Zhang, K. (2020). How to Detect Fake Online Reviews using Machine Learning | ScoreData. Retrieved 30 March 2021, from https://scoredata.com/how-to-detect-fake-online-reviews-using-machine-learning-2/
