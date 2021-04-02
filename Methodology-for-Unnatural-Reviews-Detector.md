@@ -252,7 +252,7 @@ Instead of using [Doc2Vec](https://github.com/delinhquent/unnatural-reviews-dete
 CVDD builds upon word embedding models to learn multiple sentence representations that capture multiple semantic contexts via the self-attention mechanism. Modeling multiple contexts enables the model to perform contextual anomaly detection of sentences and phrases with respect to the multiple themes and concepts present in an unlabeled text corpus. These contexts in combination with the self-attention weights can make results highly interpretable (Ruff, Zemlyanskiy, Vandermeulen, Schnake & Kloft, 2019).
 
 # 13. Conclusion
-To be filled...
+Using the Fake Features Framework, additonal features have been engineered to capture contextual and behavioral features of the dataset. As there are no ground truth to the dataset, manual labelling is required. The model is able to perform decently well after conducting SMOTE to increase the training sample size but a better approach would be to use positive-unlabeled learning. The aim of the impact scoring algorithm was also done with the aim to help users prioritize reviews which has the greatest impact to the business. Through this use case, we hope that our analysis and model will help to fuel and combat against unnatural reviews to improve the relevant stakeholders' experiences to shop in Amazon.
 
 
 # References
