@@ -95,7 +95,7 @@ This is the second component of the reviewer-centric features, the Review Activi
 #### 5.2.2.3. Credibility/Trust
 ![Examples of Reviewer-Centric Features (Trust)](https://dl.dropboxusercontent.com/s/1u01gldju39az1l/reviewer_centric_features%28trust%29.png?dl=0)
 
-This is the last component of the review-centric features, trust. Trust aims at pointing out inconsistencies or abnormal behavior in the user review activity (Barbado, Araque & A. Iglesias, 2019) like how similarity between the review posted and the product’s information. We also engineered a feature called Reviewer Ease Score as shown above. This is done by calculating the average rating from the reviewers’ past reviews. The higher the score, the easier to please the reviewer. In the screenshot shown in the right, we can observe that this reviewer always post a 1-star review. This indicates that this reviewer is difficult to please. Hence, the reviews which this reviewer has posted might not be trustable (ReviewMeta, 2016c). 
+This is the last component of the review-centric features, trust. Trust aims at pointing out inconsistencies or abnormal behavior in the user review activity (Barbado, Araque & A. Iglesias, 2019) like how similarity between the review posted and the product’s information. A feature called Reviewer Ease Score was also engineered as shown above. This is done by calculating the average rating from the reviewers’ past reviews. The higher the score, the easier to please the reviewer. In the screenshot shown in the right, we can observe that this reviewer always post a 1-star review. This indicates that this reviewer is difficult to please. Hence, the reviews which this reviewer has posted might not be trustable (ReviewMeta, 2016c). 
 
 
 ### 5.2.3. Product-Centric Features
@@ -165,7 +165,7 @@ To avoid introducing more human biasness into the model, Synthetic Minority Over
 
 SMOTE is a technique in which the minority class is over-sampled by creating 'synthetic' examples rather than by over-sampling with replacement. Synthetic examples are generated in a less application-specific manner, by operating in “feature space” rather than 'data space' (V. Chawla, W. Bowyer, O. Hall & W. Philip, 2002).
 
-Based on the diagram above, 20,000 training samples would be required to train a good and effective model. 
+A range of training samples were created and was experimented with the model (20,000, 40,000, 80,000 and 100,000). Based on the diagram above, 20,000 training samples would be required to train a good and effective model. 
 
 # 8. Impact Scoring Algorithm
 | Category | Heuristic | Description |
@@ -187,20 +187,19 @@ This set of heuristics can be changed depending on what the business values and 
 After obtaining the outputs from the model, there might be some sort of connections between reviewers. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (65,930 reviewers), there is a need to reduce the number of reviewers before generating the network.
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
-Reviewers who has posted more than 1 unnatural reviews as deemed by the model were retained. This narrows down the number of reviewers to 56,367. FraudEagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to another if they have 2 or more products in common. 
-[**What is FraudEagle**]
+Reviewers who has posted more than 1 unnatural reviews as deemed by the model were retained. This narrows down the number of reviewers to 56,367. Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to another if they have 2 or more products in common. 
+
+The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
 ![Reviewers Network ](https://dl.dropboxusercontent.com/s/hmf4d1huj4o1aa8/suspicious_reviewers_network.png?dl=0)
-From the above diagram, there are 3 reviewers who have high betweenness centrality in the network (Refer to Blue Dot in the network). [**What is betweeness centrality**]. These reviewers also seems to be acting as sort of "bridges" between different clusters of other reviewers. These 3 reviewers might be "real" reviewers.
+From the above diagram, there are three reviewers who have high betweenness centrality in the network (Refer to Blue Nodes in the network). Betweenness centrality is a widely used measure that captures a person's role in allowing information to pass from one part of the network to the other. In an investigation, nodes with high betweenness centrality are likely to be aware of what is going on in multiple social circles. For example, in Figure 21.2, the three blue nodes are connected with the clusters of red nodes. Thus, talking to these three blue node with high betweenness is likely to yield insights about what these groups are doing and what is going on between these groups (Golbeck, 2015). These reviewers also seems to be acting as sort of "bridges" between different clusters of other reviewers. These three reviewers might be "real" reviewers.
 
 ![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/sz98bavs5ksjmmi/suspicious_reviewers_clusters_characteristics.png?dl=0)
-Taking a look into the reviewers in the clusters, most of them are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These reviewers might be "fake" or botter accounts.
+From the above diagram, we can observe that most of the reviewers in the clusters are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These reviewers might be "fake" or botter accounts. 
 
 ## 9.2. Recommendations
 Some recommendations of actions which can be taken could be to report these reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews.
 https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen.
-
-
 
 # 10. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
