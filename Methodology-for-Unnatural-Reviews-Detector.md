@@ -198,8 +198,7 @@ From the above diagram, there are three reviewers who have high betweenness cent
 From the above diagram, we can observe that most of the reviewers in the clusters are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These reviewers might be "fake" or botter accounts. 
 
 ## 9.2. Recommendations
-Some recommendations of actions which can be taken could be to report these reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews.
-https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen.
+Some recommendations of actions which can be taken could be to report these reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
 
 # 10. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
