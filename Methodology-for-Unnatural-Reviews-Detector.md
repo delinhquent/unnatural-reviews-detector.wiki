@@ -28,12 +28,12 @@ product on which the review is posted. Content of non-reviews may contain questi
 
 # 4. Datasets Required
 
-| Dataset  | Source |
-| ------------- | ------------- |
-| **Reviews**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)  |
-| **Profiles**| Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   |
-| **Product Information**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   |
-| **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  |
+| Dataset  | Source | Description | Remarks |
+| ------------- | ------------- | ------------- | ------------- |
+| **Reviews**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)  | This dataset contains the metadata scrapped from Amazon | Contains 13 columns with 85,126 records |
+| **Profiles**| Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   | This dataset contains the metadata scrapped from Amazon | Contains 11 columns with 66,099 records |
+| **Product Information**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   | This dataset contains the metadata scrapped from Amazon | Contains 9 columns with 85,126 records |
+| **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  | This dataset contains the metadata scrapped from Amazon | Contains 11 columns with 552,656 records |
 
 All of the datasets are scrapped via the Amazon.com platform. They are mainly obtained using [my teammate's github repository](https://github.com/fatberryz/amazonreviews) as mentioned above. Details of the dataset required for this use case are as shown in the table above.
 
