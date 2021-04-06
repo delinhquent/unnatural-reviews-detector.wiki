@@ -7,4 +7,4 @@
 
 ## Click to View Demo
 
-[![This is a demo application for L'Oréal](https://img.youtube.com/vi/ZGmNutrkZAM/0.jpg)](https://www.youtube.com/watch?v=ZGmNutrkZAM)
+[![This is a demo application for L'Oréal](https://img.youtube.com/vi/u_SJMD0vTbo/0.jpg)](https://www.youtube.com/watch?v=u_SJMD0vTbo)
