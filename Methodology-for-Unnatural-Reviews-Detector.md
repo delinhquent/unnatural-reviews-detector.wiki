@@ -188,6 +188,10 @@ SMOTE is a technique in which the minority class is over-sampled by creating 'sy
 
 A range of training sample size were created and experimented with the model (20,000, 40,000, 80,000 and 100,000). Based on the diagram above, 20,000 training samples would be required to train a good and effective model as there are no significant changes in F1, Precision and Recall score as we gradually increased the training sample size
 
+![Feature Importance ](https://dl.dropboxusercontent.com/s/8lqx9dnsaweqkfb/feature_importance.png?dl=0)
+
+The above diagram shows the top 10 features which are has the highest contribution to the model's output.
+
 # 8. Impact Scoring Algorithm
 | Category | Heuristic | Description |
 | ------------- | ------------- | ------------- |
@@ -204,12 +208,12 @@ An example of a review-centric heuristic would be to account for the recency of 
 This set of heuristics can be changed depending on what the business values and businesses could also assign weights to this heuristics if they find a heuristic to be more important than the other.
 
 # 9. Interesting Finding & Recommendation
-## 9.1. Interesting Insight
-After obtaining the outputs from the model, there might be some sort of connections between reviewers. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (65,930 reviewers), there is a need to reduce the number of reviewers before generating the network.
+## 9.1. Network Analysis of Suspicious Reviewers
+After obtaining the outputs from the model, there might be some sort of connections between suspicious reviewers. Suspicious reviewers are reviewers who posted more than 1 unnatural reviews as deemed by the model. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (56,367 reviewers), there is a need to reduce the number of reviewers before generating the network.
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
 
-Reviewers who has posted more than 1 unnatural reviews as deemed by the model were retained. This narrows down the number of reviewers to 56,367. Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to another if they have 2 or more products in common. 
+Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to another if they have 2 or more products in common. 
 
 The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
@@ -219,10 +223,10 @@ From the above diagram, there are three reviewers who have high betweenness cent
 ![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/sz98bavs5ksjmmi/suspicious_reviewers_clusters_characteristics.png?dl=0)
 From the above diagram, we can observe that most of the reviewers in the clusters are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These reviewers might be "fake" or botter accounts. 
 
-## 9.2. Recommendations
+## 9.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
 
-Some recommendations of actions which can be taken could be to report these reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
+Some recommendations of actions which can be taken could be to report these suspicious reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
 
 # 10. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
@@ -231,7 +235,7 @@ The above diagram shows the word cloud of the results from the models against th
 
 From the above diagram, there is no distinctive or specific words used by the users across the reviews as a lot of common words ('use, 'skin', 'like' and 'feel') can be observed. These common words might have introduced noise into the model which could have contributed to the misclassification of the reviews. In one of the experimentation, Doc2Vec values were not fitted into the model. However, the F1 and Recall has dropped to 0.671 and 0.565 respectively.  On the other hand, Precision has increased to 0.825. This indicates that although the results are not interpretable to humans, there are still some sort of pattern in the text which can help the model differentiate between natural and unnatural reviews. 
 
-This could be caused by how advanced bots has become as it is becoming more increasingly difficult to differentiate from humans. Researchers from University of Chicago has managed to train a bot to write fake reviews and was proven difficult for human to distinguish which reviews are written by the bot or actual humans. This highlights how easily these systems are able to mimic human in writing reviews (Yao, Viswanath, Cryan, Zheng & Y. Zhao, 2017).
+The uninterpretable results (visualized from the wordcloud) could also be caused by how advanced bots has become as it is becoming more increasingly difficult to differentiate from humans. Researchers from University of Chicago has managed to train a bot to write fake reviews and was proven difficult for human to distinguish which reviews are written by the bot or actual humans. This highlights how easily these systems are able to mimic human in writing reviews (Yao, Viswanath, Cryan, Zheng & Y. Zhao, 2017).
 
 
 # 11. Gap Analysis
