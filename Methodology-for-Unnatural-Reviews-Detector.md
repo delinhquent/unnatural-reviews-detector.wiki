@@ -249,7 +249,6 @@ Instead of doing SMOTE to increase our training sample size as mentioned in [Sec
 
 This method might be more accurate as compared to SMOTE as SMOTE creates 'synthetic' data points which might also skew the accuracy of the model.
 
-USE CONTEXTUAL EMBEDDINGS
 ## 12.2. Self-Attentive, Multi-Context Embeddings
 Instead of using [Doc2Vec](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#51-document-representation), Self-Attentive, Multi-Context embeddings such as Context Vector Data Description (CVDD) can be used. As seen in [Section 10.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#10-error-analysis), although the model is able to achieve a decent F1 score of 0.716, it is still difficult to understand which words in the review helps the model to differentiate between natural and unnatural review. This might indicate that there could be some contextual pattern which helps the model to differentiate these reviews. Therefore, CVDD could be used.
 
