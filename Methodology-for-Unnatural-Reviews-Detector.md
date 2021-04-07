@@ -213,7 +213,7 @@ After obtaining the outputs from the model, there might be some sort of connecti
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
 
-Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to another if they have 2 or more products in common. 
+Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to one another if they have 2 or more products in common. 
 
 The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
