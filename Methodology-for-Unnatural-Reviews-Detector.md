@@ -190,7 +190,7 @@ A range of training sample size were created and experimented with the model (20
 
 ![Feature Importance ](https://dl.dropboxusercontent.com/s/8lqx9dnsaweqkfb/feature_importance.png?dl=0)
 
-The above diagram shows the top 10 features which are has the highest contribution to the model's output.
+The above diagram shows the top 10 features which are has the highest contribution to the model's output. For review-centric features, the number of words used, the number of helpful votes and the sentiment of the reviews highly influenced the model's decision on determining whether a review is natural or unnatural. For profile-centric features, the average helpful votes received by the reviewer, the badges obtained by the reviewer, the proportion of reviews posted on the same day as well as the reviewers' ranking plays a significant role to the model's output. For product-centric features, the total number of reviews and total number of never-verified reviewers contributes significantly to the model's output.
 
 # 8. Impact Scoring Algorithm
 | Category | Heuristic | Description |
