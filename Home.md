@@ -3,7 +3,7 @@
 
 [Fake Features Framework](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework)   
 
-[List of Anomaly Detection Models](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Anomaly-Detection-Models)  
+[List of Anomaly Detection Models Used](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Anomaly-Detection-Models)  
 
 ## Click to View Demo
 
