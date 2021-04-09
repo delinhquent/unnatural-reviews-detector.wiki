@@ -26,7 +26,7 @@ In this use case, unnatural reviews are reviews which do not have any predictabl
 promoting or demoting false reputation of the particular target product. The content of untruthful reviews may contain statement about different features of product. Brand reviews are posted to assault the product provider, manufacturer or distributor. Content of non-reviews is irrelevant to
 product on which the review is posted. Content of non-reviews may contain question-answers or advertisements (Kumar & Khattak, 2018).
 
-# 4. Datasets Required
+# 4. Datasets
 
 | Dataset  | Source | Description | Remarks |
 | ------------- | ------------- | ------------- | ------------- |
