@@ -1,5 +1,5 @@
 ## Table of Contents
-[Write Up about Unnatural Reviews Detector](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector)
+[Write Up about Unnatural Reviews Detector](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Write-Up-about-Unnatural-Reviews-Detector)
 
 [Fake Features Framework](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework)   
 
