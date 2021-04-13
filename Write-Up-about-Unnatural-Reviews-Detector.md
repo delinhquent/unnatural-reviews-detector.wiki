@@ -209,11 +209,11 @@ This set of heuristics can be changed depending on what the business values and 
 
 # 9. Interesting Finding & Recommendation
 ## 9.1. Network Analysis of Suspicious Reviewers
-After obtaining the outputs from the model, there might be some sort of connections between suspicious reviewers. Suspicious reviewers are reviewers who posted more than 1 unnatural reviews as deemed by the model. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (56,367 reviewers), there is a need to reduce the number of reviewers before generating the network.
+After obtaining the outputs from the model, there might be some sort of connections between suspicious reviewers. Suspicious reviewers are reviewers who posted more than 1 unnatural reviews as deemed by the model. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (12,298 reviewers), there is a need to reduce the number of reviewers before generating the network.
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
 
-Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 740 reviewers. These reviewers are connected to one another if they have reviewed 2 or more products in common. 
+Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 223 reviewers. These reviewers are connected to one another if they have reviewed 2 or more products in common. 
 
 The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
