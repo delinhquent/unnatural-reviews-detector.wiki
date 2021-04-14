@@ -217,12 +217,20 @@ Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous scor
 
 The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
+![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
+From the above diagram, all of the reviewers are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history.
+
 ![Reviewers Network ](https://dl.dropboxusercontent.com/s/y772tdw4fei4ba3/suspicious_reviewers_network.png?dl=0)
 
-Above diagram shows a network which mostly comprises of suspicious users who reviewed a common product once (red nodes), and do not have any verified purchase history. The blue nodes indicate multiple common reviews with red nodes, indicating high suspicion for a potential brand hater with malicious intent. They also do not have any verified purchase history. The blue nodes could potentially be 'real' users.
+Above diagram shows a network which mostly comprises of two types of nodes, blue and red. The red nodes indicates suspicious reviewers who have a few common reviews with one another (red nodes) while the blue nodes indicate reviewers who have multiple common reviews with red nodes. This network could help identify potential brand haters with malicious intent.
 
-![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
-From the above diagram, we can observe that most of the reviewers are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history.
+![Reviewers Time Series ](https://dl.dropboxusercontent.com/s/m1fa34jysm18iro/suspicious_reviewers_time_series.png?dl=0)
+
+A time-series analysis was then conducted to analyze how the two types of nodes are posting their reviews for the past three years. Based on the red nodes, a spike in June 2018, July 2019 and July 2020 can be observed. These spikes happens to fall around Amazon Prime Day. Amazon Prime Day refers to a Black Friday-like discount day that provides members-only access to special deals for Amazon Prime customers. Amazon Prime Day typically occurs each summer on the second Tuesday in July (Stroud, n.d.).
+
+![Red Nodes' Statistics ](https://dl.dropboxusercontent.com/s/5ymob6mezfir40i/suspicious_reviewers_stats.png?dl=0)
+
+The above table shows the total ratings given, number of reviews, average ratings given, minimum rating given and maximum rating given by the red nodes during June 2018, July 2019 and July 2020 respectively. The ratings given were negative as they are given between 2 and 4. This further support that these reviewers could be potential brand haters with malicious intents.
 
 ## 9.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
@@ -286,6 +294,8 @@ ReviewMeta. (2016). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta 
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
 
 Ruff, L., Zemlyanskiy, Y., Vandermeulen, R., Schnake, T., & Kloft, M. (2019). Self-Attentive, Multi-Context One-Class Classification for Unsupervised Anomaly Detection on Text [Ebook]. Retrieved from https://www.aclweb.org/anthology/P19-1398.pdf
+
+Stroud, F. What is Amazon Prime Day? | Webopedia. Retrieved 14 April 2021, from https://www.webopedia.com/definitions/amazon-prime-day/
 
 V. Chawla, N., W. Bowyer, K., O. Hall, L., & W. Philip, K. (2002). SMOTE: Synthetic Minority Over-sampling Technique [Ebook]. Retrieved from https://arxiv.org/pdf/1106.1813.pdf
 
