@@ -218,6 +218,7 @@ Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous scor
 The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
 ![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
+
 From the above diagram, all of the reviewers are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These characteristics show signs of potential brand haters with malicious intent. A network will be generated to investigate further.
 
 ![Reviewers Network ](https://dl.dropboxusercontent.com/s/y772tdw4fei4ba3/suspicious_reviewers_network.png?dl=0)
