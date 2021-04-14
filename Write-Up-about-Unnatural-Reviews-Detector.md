@@ -219,10 +219,10 @@ The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The
 
 ![Reviewers Network ](https://dl.dropboxusercontent.com/s/y772tdw4fei4ba3/suspicious_reviewers_network.png?dl=0)
 
-From the above diagram, there are three reviewers who have high betweenness centrality in the network (Refer to Blue Nodes in the network). Betweenness centrality is a widely used measure that captures a person's role in allowing information to pass from one part of the network to the other. In an investigation, nodes with high betweenness centrality are likely to be aware of what is going on in multiple social circles. From the above diagram, the three blue nodes are connected with the clusters of red nodes. Thus, talking to these three blue nodes with high betweenness is likely to yield insights about what these groups are doing and what is going on between these groups (Golbeck, 2015). These reviewers also seems to be acting as sort of "bridges" between different clusters of other reviewers. These three reviewers might be "real" reviewers.
+Above diagram shows a network which mostly comprises of suspicious users who reviewed a common product once (red nodes), and do not have any verified purchase history. The blue nodes indicate multiple common reviews with red nodes, indicating high suspicion for a potential brand hater with malicious intent. They also do not have any verified purchase history. The blue nodes could potentially be 'real' users.
 
-![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/sz98bavs5ksjmmi/suspicious_reviewers_clusters_characteristics.png?dl=0)
-From the above diagram, we can observe that most of the reviewers in the clusters are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These reviewers might be "fake" or botter accounts. 
+![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
+From the above diagram, we can observe that most of the reviewers are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history.
 
 ## 9.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
@@ -264,8 +264,6 @@ A. Vasarhely, M., & Issa, H. (2011). Application of Anomaly Detection Techniques
 Barbado, R., Araque, O., & A. Iglesias, C. (2019). A Framework for Fake Review Detection in Online Consumer Electronics Retailers [Ebook] (p. 2). Universidad Politecnica de Madrid. Retrieved from https://arxiv.org/pdf/1903.12452.pdf
 
 Dalpiaz, H. (2020). Combatting Fake Reviews on Amazon - Marketplace Strategy. Retrieved 2 April 2021, from https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen
-
-Golbeck, J. (2015). Introduction to Social Media Investigation. Retrieved 2 April 2021, from https://www.sciencedirect.com/topics/computer-science/betweenness-centrality
 
 Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Contextual Features [Ebook] (pp. 17, 18). Islamabad, Pakistan: Quaid-i-Azam University. Retrieved from https://arxiv.org/pdf/2003.00807.pdf
 
