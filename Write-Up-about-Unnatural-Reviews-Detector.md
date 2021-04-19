@@ -207,8 +207,10 @@ An example of a review-centric heuristic would be to account for the recency of 
 
 This set of heuristics can be changed depending on what the business values and businesses could also assign weights to this heuristics if they find a heuristic to be more important than the other.
 
-# 9. Interesting Finding & Recommendation
-## 9.1. Network Analysis of Suspicious Reviewers
+# 9. Interesting Findings & Recommendation
+## 9.1. Interesting Findings
+### 9.1.1. Distribution of Suspicious Reviewers
+
 After obtaining the outputs from the model, there might be some sort of connections between suspicious reviewers. Suspicious reviewers are reviewers who posted more than 1 unnatural reviews as deemed by the model. Network analysis can be used to visualize these connections. However, due to the huge number of reviewers in the dataset (12,298 reviewers), there is a need to reduce the number of reviewers before generating the network.
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
@@ -217,21 +219,35 @@ Fraud Eagle Scoring algorithm is then used and reviewers who have anomalous scor
 
 The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
+### 9.1.2. Profiles of Suspicious Reviewers
+
 ![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
 
 From the above diagram, all of the reviewers are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These characteristics show signs of potential brand haters with malicious intent. A network will be generated to investigate further.
+
+# 9.1.3. Network Analysis of Suspicious Reviewers
 
 ![Reviewers Network ](https://dl.dropboxusercontent.com/s/y772tdw4fei4ba3/suspicious_reviewers_network.png?dl=0)
 
 Above diagram shows a network which mostly comprises of two types of nodes, blue and red. The red nodes indicates suspicious reviewers who have a few common reviews with one another (red nodes) while the blue nodes indicate reviewers who have multiple common reviews with red nodes.
 
+# 9.1.4. Time Series Analysis of Reviews Posted
+
 ![Reviewers Time Series ](https://dl.dropboxusercontent.com/s/m1fa34jysm18iro/suspicious_reviewers_time_series.png?dl=0)
 
 A time-series analysis was then conducted to analyze how the two types of nodes are posting their reviews for the past three years. Based on the red nodes, a spike in June 2018, July 2019 and July 2020 can be observed. These spikes happens to fall around Amazon Prime Day. Amazon Prime Day refers to a Black Friday-like discount day that provides members-only access to special deals for Amazon Prime customers. Amazon Prime Day typically occurs each summer on the second Tuesday in July (Stroud, n.d.). On the other hand, there is not much activity happening for the blue nodes.
 
+[Include correlation with findings https://fortune.com/2019/07/15/amazon-prime-day-fake-reviews/]
+# 9.1.5. Ratings Given by Suspicious Reviewers during Amazon Prime Day
+
 ![Red Nodes' Statistics ](https://dl.dropboxusercontent.com/s/5ymob6mezfir40i/suspicious_reviewers_stats.png?dl=0)
 
 The above table shows the total stars given, number of reviews, average stars given, minimum stars given and maximum starrs given by the red nodes during June 2018, July 2019 and July 2020 respectively. The stars given were negative as they mainly consists of 1 and 2 stars. This further support that these reviewers could be potential brand haters with malicious intents. These reviewers could be "bot" or "fake" accounts as they could be hired by L'Oréal's competitors to demote false reputation of L'Oréal.
+
+# 9.1.6. Products Posted by Suspicious Reviewers
+
+![Products Posted by Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/00v9f87qdpkugbs/unnatural_reviews_products.png?dl=0)
+To be filled...
 
 ## 9.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
