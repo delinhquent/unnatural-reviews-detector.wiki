@@ -231,7 +231,7 @@ A time-series analysis was then conducted to analyze how the two types of nodes 
 
 ![Red Nodes' Statistics ](https://dl.dropboxusercontent.com/s/5ymob6mezfir40i/suspicious_reviewers_stats.png?dl=0)
 
-The above table shows the total ratings given, number of reviews, average ratings given, minimum rating given and maximum rating given by the red nodes during June 2018, July 2019 and July 2020 respectively. The ratings given were negative as they are given between 2 and 4. This further support that these reviewers could be potential brand haters with malicious intents. These reviewers could be "bot" or "fake" accounts as they could be hired by L'Oréal's competitors to demote false reputation of L'Oréal.
+The above table shows the total stars given, number of reviews, average stars given, minimum stars given and maximum starrs given by the red nodes during June 2018, July 2019 and July 2020 respectively. The stars given were negative as they mainly consists of 1 and 2 stars. This further support that these reviewers could be potential brand haters with malicious intents. These reviewers could be "bot" or "fake" accounts as they could be hired by L'Oréal's competitors to demote false reputation of L'Oréal.
 
 ## 9.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
