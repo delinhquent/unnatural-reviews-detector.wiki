@@ -236,13 +236,13 @@ From the above diagram, all of the reviewers are neither brand monogamists, loya
 
 ![Reviewers Network ](https://dl.dropboxusercontent.com/s/y772tdw4fei4ba3/suspicious_reviewers_network.png?dl=0)
 
-Suspicious reviewers are connected to one another if they have reviewed 2 or more products in common. Above diagram shows a network which mostly comprises of two types of nodes, blue and red. The red nodes indicates suspicious reviewers who have a few common reviews with one another while the blue nodes indicate reviewers who have multiple common reviews with one another. 
+Suspicious reviewers are connected to one another if they have reviewed 2 or more products in common. Above diagram shows a network which mostly comprises of two types of nodes, blue and red. Red nodes indicates a few common reviews with one another, less than or equals to average number of common reviews. Blue nodes indicates multiple common reviews with one another, more than average number of common reviews. Blue nodes might be masterminds behind the unnatural reviews.
 
 # 10.1.4. Time Series Analysis of Reviews Posted
 
 ![Reviewers Time Series ](https://dl.dropboxusercontent.com/s/m1fa34jysm18iro/suspicious_reviewers_time_series.png?dl=0)
 
-A time-series analysis was then conducted to analyze how the two types of nodes are posting their reviews for the past three years. Based on the red nodes, a spike in June 2018, July 2019 and July 2020 can be observed. These spikes happens to fall around Amazon Prime Day. Amazon Prime Day refers to a Black Friday-like discount day that provides members-only access to special deals for Amazon Prime customers. Amazon Prime Day typically occurs each summer on the second Tuesday in July (Stroud, n.d.). On the other hand, there is not much activity happening for the blue nodes.
+A time-series analysis was then conducted to analyze how the two types of nodes are posting their reviews for the past three years. There are not much activity for the blue nodes which could indicate that this accounts might be legitimate accounts and the users are afraid of having their accounts getting banned. However, based on the red nodes, a spike in June 2018, July 2019 and July 2020 can be observed. These spikes happens to fall around Amazon Prime Day. Amazon Prime Day refers to a Black Friday-like discount day that provides members-only access to special deals for Amazon Prime customers. Amazon Prime Day typically occurs each summer on the second Tuesday in July (Stroud, n.d.). On the other hand, there is not much activity happening for the blue nodes.
 
 This finding is in line with Fakespot which is a New York-based startup that tracks fraudulent reviews on Amazon and other e-commerce sites. They also found that fake, promotional, paid, or otherwise inauthentic reviews has constantly been increasing from 2017 to 2018 (Z. Morris, 2019). Hence, L'Oréal could pay more attention when Amazon Prime Day is getting closer.
 
@@ -255,18 +255,22 @@ The above table shows the total stars given, number of reviews, average stars gi
 # 10.1.6. Products Posted by Suspicious Reviewers during Amazon Prime Day
 
 ![Products Posted by Suspicious Reviewers during Amazon Prime Day](https://dl.dropboxusercontent.com/s/00v9f87qdpkugbs/unnatural_reviews_products.png?dl=0)
-To be filled...
+
+The bar chart shows the number of unnatural reviews posted for each product over 2018, 2019 and 2020. The table shows the ranking of the products in terms of reviews during 2018, 2019 and 2020. There are two key observations which can be deduced from the above diagrams. The first observation is that the number of unnatural reviews posted during 2019 and 2020 happens to be top 10 in review ranking in their respective years. This further supports that L'Oréal could indicate be facing an attack by their competitors to demote their reputation. The second observation is that the Revitalift series seems to be under attack recently. However, it is still too quick to conclude that these reviews are indeed unnatural.
+
 
 # 10.1.7. Reviews Posted by Suspicious Reviewers during Amazon Prime Day
 
 ![Reviews Posted by Suspicious Reviewers during Amazon Prime Day](https://dl.dropboxusercontent.com/s/h16hjsyg5r35ffb/suspicious_reviewers_wordcloud.png?dl=0)
 
-To be filled...
+Each word cloud represents a product from 2018, 2019 or 2020. Each row represents a product and each column represent 2018, 2019 and 2020 respectively. A quick observation is that most of the reviews seem to suggest that the products seemed to have defects which leads to its poor star rating. However, there is still a need to investigate further and confirm if these products truly have defects during these periods. This can also be leveraged by the other [use case](ttps://github.com/junronglau/product-defects-identificatio) where we try to identify defects amongst the reviews. 
+
+However, there is only 1 product (L'Oréal Paris Revitalift Moisturizer Hyaluronic) which seems suspicious as it only mentioned not to waste money on this product but did not specify any reasons to support this statement. Therefore, these reviews could indeed be unnatural.
 
 
 ## 10.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
-Some recommendations of actions which can be taken could be to report these suspicious reviewers to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
+After analyzing the reviews and confirming that the reviews are unnatural, actions could be taken against the reviews or reviewers. Some recommendations of actions which can be taken could be to report these suspicious reviewers or reviews to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
 
 # 11. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
