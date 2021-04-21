@@ -46,7 +46,8 @@ product on which the review is posted. Content of non-reviews may contain questi
 | **Product Information**  | Obtained from [Teammate's GitHub repository](https://github.com/fatberryz/amazonreviews)   | This dataset contains the metadata scrapped from Amazon | Contains 9 columns with 85,126 records |
 | **Review Activity**  | Obtained from **reviewer_contributions** column from **Profiles** dataset  | This dataset contains the metadata scrapped from Amazon | Contains 11 columns with 552,656 records |
 
-All of the datasets are scrapped via the Amazon.com platform. They are mainly obtained using [my teammate's github repository](https://github.com/fatberryz/amazonreviews) as mentioned above. Details of the dataset required for this use case are as shown in the table above.
+All of the datasets are scrapped via the Amazon.com platform. They are mainly obtained using [my teammate's github repository](https://github.com/fatberryz/amazonreviews) as mentioned above. Using the base data generator and DVC pipeline, the data are pulled and obtained. Details of the dataset required for this use case are as shown in the table above.
+The dataset for the users’ review activity can only be obtained from the `reviewer_contributions` column from the Profiles dataset. The data is in a list of dictionaries and requires data manipulation to transform the data into a structured table.
 
 # 6. Feature Engineering
 ## 6.1. Document Representation
