@@ -1,10 +1,5 @@
 # 1. Introduction to Use Case
-
-![](https://dl.dropboxusercontent.com/s/tv5wtmzpfug5u2p/fake_fact.jpg?dl=0)
-
-The scope of the use case is to develop a model to sift out reviews that seem unnatural for L'Oréal based on their products. Anomaly Detection models such as One-Class Support Vector Machine and Isolation Forests are experimented. Evaluation of the models are done mainly using F1, Recall & Precision.
-
-A scoring algorithm is then used to assign each review an impact score. The aim of such a scoring algorithm is to help users quickly prioritize which reviews they should investigate or take actions against based on its severity (could be in terms of money or brand).
+3reviews they should investigate or take actions against based on its severity (could be in terms of money or brand).
 
 # 2. Literature Review
 
@@ -221,10 +216,9 @@ This set of heuristics can be changed depending on what the business values and 
 
 # 10. Interesting Findings & Recommendations
 ## 10.1. Interesting Findings
-### 10.1.1. Distribution of Suspicious Reviewers
 
 After getting the results from the model, an investigation to discover which reviewers are contributing unnatural reviews, what are the common characteristics between these reviewers & what is their posting behavior was conducted to determine if these reviewers or reviews are indeed unnatural.
-
+### 10.1.1. Distribution of Suspicious Reviewers
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
 
