@@ -25,7 +25,7 @@ Data is scrapped using scrapy and can be found via [my teammate's GitHub reposit
 ## 3.2. Summarized Methodology for Use Case
 ![Summarized Diagram of Use Case's Methodology](https://dl.dropboxusercontent.com/s/gu64aavt4jh5o8h/summarized_methodology.PNG?dl=0)
 
-The above diagram shows a summarized methodology for this use case. After getting the processed data from the [base data generator](https://github.com/junronglau/base-data-generator), feature engineering was conducted to help the model to sift out unnatural reviews. As there is a lack of ground truth for the dataset, an additional step of labelling is required before training the model. After training the model, each review will be accessed a score based on the impact it has to the business.
+The above diagram shows a summarized methodology for this use case. After getting the processed data from the [base data generator](https://github.com/junronglau/base-data-generator), feature engineering was conducted to help the model to sift out unnatural reviews. As there is a lack of ground truth for the dataset, an additional step of labelling is required before training the model. After training the model, each review will be accessed based on the impact it has to the business.
 
 
 # 4. Definition of Unnatural Reviews
