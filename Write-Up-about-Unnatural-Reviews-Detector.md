@@ -219,7 +219,7 @@ An example of a review-centric heuristic would be to account for the recency of 
 
 This set of heuristics can be changed depending on what the business values and businesses could also assign weights to this heuristics if they find a heuristic to be more important than the other.
 
-# 10. Interesting Findings & Recommendation
+# 10. Interesting Findings & Recommendations
 ## 10.1. Interesting Findings
 ### 10.1.1. Distribution of Suspicious Reviewers
 
