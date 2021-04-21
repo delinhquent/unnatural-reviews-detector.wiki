@@ -60,7 +60,7 @@ The dataset for the users’ review activity can only be obtained from the `revi
 | **fastText**  | Took too long to map vector values back to documents (Estimated duration to finish ~4 days)   | :negative_squared_cross_mark: |
 | **Word2Vec**  | Took too long to map vector values back to documents (Estimated duration to finish ~4 days)  | :negative_squared_cross_mark: |
 
-One of the features we would like to incorporate into the model is the text of the reviews. Hence, there is a need to convert the text into their vector values and map it back to their respective documents. Above table shows the different document representation methods experimented along with the reasons on why a document representation method was chosen or not.
+One of the features which we would like to incorporate into the model is the text of the reviews. Hence, there is a need to convert the text into their vector values and map it back to their respective documents. Above table shows the different document representation methods experimented along with the reasons on why a document representation method was chosen or not.
 
 ## 6.2. Fake Features Framework
 
