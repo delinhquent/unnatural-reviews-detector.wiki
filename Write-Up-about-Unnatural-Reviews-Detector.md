@@ -231,7 +231,7 @@ Fraud Eagle Scoring algorithm is used and reviewers who have anomalous score hig
 
 ![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
 
-From the above diagram, all of the reviewers are neither brand monogamists, loyalist or repeats. Furthermore, they do not have any verified purchases in their review history. These characteristics show signs of potential brand haters with malicious intent. A network will be generated to investigate further.
+From the above diagram, all of the reviewers are neither brand monogamists, loyalist nor repeats. Furthermore, they do not have any verified purchases in their review history. These characteristics show signs of potential brand haters with malicious intent. A network will be generated to investigate further.
 
 # 10.1.3. Network Analysis of Suspicious Reviewers
 
