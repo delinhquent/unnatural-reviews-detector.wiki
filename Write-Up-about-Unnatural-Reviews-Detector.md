@@ -8,6 +8,10 @@ A scoring algorithm is then used to assign each review an impact score. The 
 
 # 2. Literature Review
 
+Review spam detection using active learning - 07746279.pdf
+Fake Reviews Detection through Analysis of Linguistic Features - https://arxiv.org/pdf/2010.04260.pdf
+Opinion Fraud Detection in Online Reviews by Network Effects - https://www.aaai.org/ocs/index.php/ICWSM/ICWSM13/paper/viewFile/5981/6338
+
 # 3. Methodology of Use Case
 ## 3.1. Summarized Methodology before Use Case
 Data is scrapped using scrapy and can be found via [my teammate's GitHub repository](https://github.com/fatberryz/amazonreviews). After getting the data from Amazon, the data are preprocessed via the [base data generator](https://github.com/junronglau/base-data-generator) where the common and basic preprocessing methods are performed before being used in this use case.
@@ -303,7 +307,7 @@ Dalpiaz, H. (2020). Combatting Fake Reviews on Amazon - Marketplace Strategy. Re
 
 Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Contextual Features [Ebook] (pp. 17, 18). Islamabad, Pakistan: Quaid-i-Azam University. Retrieved from https://arxiv.org/pdf/2003.00807.pdf
 
-L. Akoglu, R. Chandy, & C. Faloutsos. (2013). Opinion fraud detection in online reviews by network effects [Ebook]. Retrieved from https://www.researchgate.net/publication/279905898_Opinion_fraud_detection_in_online_reviews_by_network_effects
+L. Akoglu, R. Chandy, & C. Faloutsos. (2013). Opinion fraud detection in online reviews by network effects [Ebook]. Retrieved from https://www.aaai.org/ocs/index.php/ICWSM/ICWSM13/paper/viewFile/5981/6338
 
 Ott, M., Cardie, C., & T. Hancock, J. (2013). Negative Deceptive Opinion Spam [Ebook] (p. 3). Cornell University. Retrieved from https://www.aclweb.org/anthology/N13-1053.pdf
 
