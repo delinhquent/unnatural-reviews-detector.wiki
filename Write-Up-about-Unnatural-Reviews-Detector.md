@@ -8,9 +8,15 @@ A scoring algorithm is then used to assign each review an impact score. The 
 
 # 2. Literature Review
 
-Review spam detection using active learning - 07746279.pdf
-Fake Reviews Detection through Analysis of Linguistic Features - https://arxiv.org/pdf/2010.04260.pdf
-Opinion Fraud Detection in Online Reviews by Network Effects - https://www.aaai.org/ocs/index.php/ICWSM/ICWSM13/paper/viewFile/5981/6338
+There are multiple researches which explores different methodology to tackle this problem. Some researchers used feature engineering, some used different types of learning besides supervised approach while some researchers used mathematics. In this use case, 4 interesting papers was focused on and have incorporated their methodology or tool as part of our methodology or analysis.
+
+The first paper, A Framework for Fake Review Detection in Online Consumer Electronics Retailers, is written by Barbado, Araque and A. Iglesias. In this paper, they proposed a feature framework for detecting fake reviews known as Fake Features Framework. The framework mainly aims to extract contexual and behavioral patterns of the reviews or reviewers  (Barbado, Araque & A. Iglesias, 2019). This framework has been adopted as part of our feature engineering process.
+
+The second paper, Fake Reviews Detection through Analysis of Linguistic Features, is written by Abri, Gutierrez, Namin, S. Jones and R. W. Sears. The paper explores a natural language processing approach to identify fake reviews. It also presented a detailed analysis of linguistic features for distinguishing unnatural and natural reviews. 15 linguistic features were measured based on their significance and importance towards the classification schemes employed. They discovered that unnatural reviews tend to include more redundant terms and pauses, and generally contain longer sentences (Abri, Gutierrez, Namin, S. Jones & R. W. Sears, 2020). 
+
+The third paper, Review spam detection using active learning, is written by Hossain and Muhammad Shah. In this paper, they explored opportunities of introducing active learning for detecting unnatural reviews. This approach also produces a labeled dataset from the unlabeled data in the process which might be used as labeled dataset in future exertions (Hossain & Muhammad Shah, 2016).
+
+The last paper, Opinion Fraud Detection in Online Reviews by Network Effects, is written by L. Akoglu, R. Chandy and C. Faloutsos. They proposed a novel framework called FRAUDEAGLE which exploits the network effects to automatically detect fraudulent users and unnatural reviews in online review networks. They developed a scoring algorithm which computes scores for 3 types of objects: reviews (unnatural/natural), users (honest/fraud), and products (good/bad quality). FRAUDEAGLE is general and applicable to several types of review networks. It is also unsupervised which means that users do not require any prior knowledge or side information but can be used if it exists (L. Akoglu, R. Chandy & C. Faloutsos, 2013). This framework has also been used as part of our analysis.
 
 # 3. Methodology of Use Case
 ## 3.1. Summarized Methodology before Use Case
@@ -270,6 +276,7 @@ However, there is only 1 product (L'Oréal Paris Revitalift Moisturizer Hyaluron
 
 ## 10.2. Recommendations to Take Against Suspicious Reviewers
 ![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
+
 After analyzing the reviews and confirming that the reviews are unnatural, actions could be taken against the reviews or reviewers. Some recommendations of actions which can be taken could be to report these suspicious reviewers or reviews to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
 
 # 11. Error Analysis
@@ -303,11 +310,15 @@ Using the Fake Features Framework, additonal features have been engineered to ca
 
 
 # References
+Abri, F., Gutierrez, L., Namin, A., S. Jones, K., & R. W. Sears, D. (2020). Fake Reviews Detection through Analysis of Linguistic Features [Ebook]. Texas Tech University. Retrieved from https://arxiv.org/pdf/2010.04260.pdf
+
 A. Vasarhely, M., & Issa, H. (2011). Application of Anomaly Detection Techniques to Identify Fraudulent Refunds [Ebook]. Retrieved from https://poseidon01.ssrn.com/delivery.php?ID=115120071099086011079064110101098081006040072045048074065007107125072118119111002029030006032052005113101001109110074092028105021043008005016104107031126017098115102028065038094080109102003080001068084116019027100088095087002110067084091067113096009067&EXT=pdf&INDEX=TRUE
 
 Barbado, R., Araque, O., & A. Iglesias, C. (2019). A Framework for Fake Review Detection in Online Consumer Electronics Retailers [Ebook] (p. 2). Universidad Politecnica de Madrid. Retrieved from https://arxiv.org/pdf/1903.12452.pdf
 
 Dalpiaz, H. (2020). Combatting Fake Reviews on Amazon - Marketplace Strategy. Retrieved 2 April 2021, from https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen
+
+Hossain, M., & Muhammad Shah, F. (2021). Review spam detection using active learning [Ebook]. Retrieved from https://www.researchgate.net/profile/Faisal-Shah-8/publication/311256239_Review_spam_detection_using_active_learning/links/5c546fa792851c22a3a12f5a/Review-spam-detection-using-active-learning.pdf
 
 Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Contextual Features [Ebook] (pp. 17, 18). Islamabad, Pakistan: Quaid-i-Azam University. Retrieved from https://arxiv.org/pdf/2003.00807.pdf
 
@@ -339,3 +350,5 @@ Vishwakarma, A. (2015). Positive Unlabeled Learning Algorithm for One Class Clas
 
 Yao, Y., Viswanath, B., Cryan, J., Zheng, H., & Y. Zhao, B. (2017). Automated Crowdturfing Attacks and Defenses in Online Review Systems [Ebook]. University of Chicago. Retrieved from https://arxiv.org/pdf/1708.08151.pdf
 Zhang, K. (2020). How to Detect Fake Online Reviews using Machine Learning | ScoreData. Retrieved 30 March 2021, from https://scoredata.com/how-to-detect-fake-online-reviews-using-machine-learning-2/
+
+Z. Morris, D. (2019). Amazon Prime Day: Beware, Fake Reviews May Run Rampant. Retrieved 21 April 2021, from https://fortune.com/2019/07/15/amazon-prime-day-fake-reviews/
