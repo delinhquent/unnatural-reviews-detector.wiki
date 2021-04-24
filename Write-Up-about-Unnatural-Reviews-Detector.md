@@ -317,15 +317,23 @@ Barbado, R., Araque, O., & A. Iglesias, C. (2019). A Framework for Fake Review D
 
 Dalpiaz, H. (2020). Combatting Fake Reviews on Amazon - Marketplace Strategy. Retrieved 2 April 2021, from https://marketplacestrategy.com/blog/combatting-fake-reviews-on-amazon/#:~:text=Steps%20Your%20Brand%20Can%20Take&text=Fake%20reviews%20can%20be%20reported,fake%20reviews%20before%20they%20happen
 
+Golbeck, J. (2013). Analyzing the Social Web [Ebook]. Retrieved from https://www.sciencedirect.com/science/article/pii/B9780124055315000031
+
+Golbeck, J. (2015). Introduction to Social Media Investigation [Ebook]. Retrieved from https://www.sciencedirect.com/science/article/pii/B9780128016565000214
+
 Hossain, M., & Muhammad Shah, F. (2021). Review spam detection using active learning [Ebook]. Retrieved from https://www.researchgate.net/profile/Faisal-Shah-8/publication/311256239_Review_spam_detection_using_active_learning/links/5c546fa792851c22a3a12f5a/Review-spam-detection-using-active-learning.pdf
 
 Kumar, J., & Khattak, A. (2018). Fake Review Detection Using Behavioral and Contextual Features [Ebook] (pp. 17, 18). Islamabad, Pakistan: Quaid-i-Azam University. Retrieved from https://arxiv.org/pdf/2003.00807.pdf
 
 L. Akoglu, R. Chandy, & C. Faloutsos. (2013). Opinion fraud detection in online reviews by network effects [Ebook]. Retrieved from https://www.aaai.org/ocs/index.php/ICWSM/ICWSM13/paper/viewFile/5981/6338
 
+Mukherjee, A., Venkataraman, V., Liu, B., & Glance, N. (2013). What Yelp Fake Review Filter Might Be Doing? [Ebook]. Retrieved from https://www.aaai.org/ocs/index.php/ICWSM/ICWSM13/paper/download/6006/6380
+
 Ott, M., Cardie, C., & T. Hancock, J. (2013). Negative Deceptive Opinion Spam [Ebook] (p. 3). Cornell University. Retrieved from https://www.aclweb.org/anthology/N13-1053.pdf
 
 Pieper, A. (2016). Detecting Review Spam on Amazon with ReviewAlarm [Ebook] (pp. 4, 6). Netherlands: University of Twente. Retrieved from https://essay.utwente.nl/70037/1/Pieper_BA_BMS.pdf
+
+Ratner, A., H. Bach, S., Ehrenberg, H., Fries, J., Wu, S., & Re, C. (2017). Snorkel: Rapid Training Data Creation with Weak Supervision [Ebook]. Stanford, CA, USA: Stanford University. Retrieved from https://arxiv.org/pdf/1711.10160.pdf
 
 ReviewMeta. (2016). ReviewMeta Analysis Test: Brand Repeats - ReviewMeta Blog. Retrieved 30 March 2021, from https://reviewmeta.com/blog/brand-repeats/
 
@@ -340,6 +348,8 @@ ReviewMeta. (2016). ReviewMeta Analysis Test: Suspicious Reviewers - ReviewMeta 
 ReviewMeta. (2016). Unnatural Reviews and Why We Don’t Use the Word “Fake” - ReviewMeta Blog. Retrieved 29 March 2021, from https://reviewmeta.com/blog/unnatural-reviews-and-why-we-dont-use-the-word-fake/
 
 Ruff, L., Zemlyanskiy, Y., Vandermeulen, R., Schnake, T., & Kloft, M. (2019). Self-Attentive, Multi-Context One-Class Classification for Unsupervised Anomaly Detection on Text [Ebook]. Retrieved from https://www.aclweb.org/anthology/P19-1398.pdf
+
+Snorkel. (2020). Snorkel. Retrieved 24 April 2021, from https://www.snorkel.org/
 
 Stroud, F. What is Amazon Prime Day? | Webopedia. Retrieved 14 April 2021, from https://www.webopedia.com/definitions/amazon-prime-day/
 
