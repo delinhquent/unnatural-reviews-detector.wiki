@@ -1,19 +1,22 @@
 # 1. Introduction to Use Case
-![](https://dl.dropboxusercontent.com/s/tv5wtmzpfug5u2p/fake_fact.jpg?dl=0)
+![](https://dl.dropboxusercontent.com/s/h31el8h16yrb84g/reviews_over_years.png?dl=0)
 
-The scope of the use case is to develop a model to sift out reviews that seem unnatural for L'Oréal based on their products. Anomaly Detection models such as One-Class Support Vector Machine and Isolation Forests are experimented. Evaluation of the models are done mainly using F1, Recall & Precision.
+As mentioned in our project motivation, reviews can be highly manipulative as it has the ability to misconstruct information for customers and potentially damage the reputation of a company. Furthermore, based on the figure above, we spotted an interesting trend whereby across all 3 brands, there was a sharp decrease in the total number of reviews for their products in the year 2019. We suspect it could be due to Amazon spending a large amount of resources in that year to combat the problem of fraud and abuse on its platform, whereby they removed a large number of these product reviews that were deemed as fake. This shows that unnatural reviews is a serious problem as Amazon has been spending a large amount of resources in recent years to combat the problem of unnatural reviews. Therefore, it is important to develop a model to sift out reviews that seem unnatural for L'Oréal based on their products. This problem is similar to a fraud detection problem. 
 
-A scoring algorithm is then used to assign each review an impact score. The aim of such a scoring algorithm is to help users quickly prioritize which reviews they should investigate or take actions against based on its severity (could be in terms of money or brand).
+In the business world, the application of techniques for fraud detection is of a special interest as it causes great losses to companies due to fraudulent activities (A. Vasarhely & Issa, 2011). Anomaly detection models are developed based on the hypothesis that anomalies only occur very rarely in the data, and their features differ from the normal instances significantly. Similar to the outliers in Gaussian distribution where anomalies are the data points which are far away from the mean of the population (Zhang, 2020).
+
+Therefore, we felt that the use of anomaly detection models are very appropriate in this use case as we only label our dataset with rules to identify a set of patterns and did not account for other patterns which could be crucial in detecting unnatural reviews. Furthermore, Amazon has policies in place to detect and remove unnatural reviews. This means that the number of unnatural reviews detected by our model should be very few. Hence, we also believe that these unnatural reviews should be similar to anomalies in the data.
+
+A scoring algorithm is then used to assign each review with an impact score. The aim of such a scoring algorithm is to help users quickly prioritize which reviews they should investigate or take actions against based on its severity (could be in terms of money or brand).
+
 
 # 2. Literature Review
 
-There are multiple researches which explores different methodology to tackle this problem. Some researchers used feature engineering, some used different types of learning besides supervised approach while some researchers used mathematics. In this use case, 4 interesting papers was focused on and have incorporated their methodology or tool as part of our methodology or analysis.
+There are multiple researches which explore different methods to tackle this problem. Some researchers used feature engineering, some used different types of learning besides supervised approach while some researchers used mathematics. In this use case, three interesting papers were focused on. Out of the three papers, we have incorporated two papers’ methodology or tool as part of our methodology or analysis.
 
-The first paper, A Framework for Fake Review Detection in Online Consumer Electronics Retailers, is written by Barbado, Araque and A. Iglesias. In this paper, they proposed a feature framework for detecting fake reviews known as Fake Features Framework. The framework mainly aims to extract contexual and behavioral patterns of the reviews or reviewers  (Barbado, Araque & A. Iglesias, 2019). This framework has been adopted as part of our feature engineering process.
+The first paper, A Framework for Fake Review Detection in Online Consumer Electronics Retailers, is written by Barbado, Araque and A. Iglesias. In this paper, they proposed a feature framework for detecting fake reviews known as Fake Features Framework. The framework mainly aims to extract contextual and behavioral patterns of the reviews or reviewers (Barbado, Araque & A. Iglesias, 2019). This framework has been adopted as part of our feature engineering process.
 
-The second paper, Fake Reviews Detection through Analysis of Linguistic Features, is written by Abri, Gutierrez, Namin, S. Jones and R. W. Sears. The paper explores a natural language processing approach to identify fake reviews. It also presented a detailed analysis of linguistic features for distinguishing unnatural and natural reviews. 15 linguistic features were measured based on their significance and importance towards the classification schemes employed. They discovered that unnatural reviews tend to include more redundant terms and pauses, and generally contain longer sentences (Abri, Gutierrez, Namin, S. Jones & R. W. Sears, 2020). 
-
-The third paper, Review spam detection using active learning, is written by Hossain and Muhammad Shah. In this paper, they explored opportunities of introducing active learning for detecting unnatural reviews. This approach also produces a labeled dataset from the unlabeled data in the process which might be used as labeled dataset in future exertions (Hossain & Muhammad Shah, 2016).
+The second paper, Review spam detection using active learning, is written by Hossain and Muhammad Shah. In this paper, they explored opportunities of introducing active learning for detecting unnatural reviews. This approach also produces a labeled dataset from the unlabeled data in the process which might be used as labeled dataset in future exertions (Hossain & Muhammad Shah, 2016). However, due to the complexity of the methodology as well as the resource limitation the team is facing, we are unable to follow this approach.
 
 The last paper, Opinion Fraud Detection in Online Reviews by Network Effects, is written by L. Akoglu, R. Chandy and C. Faloutsos. They proposed a novel framework called FRAUDEAGLE which exploits the network effects to automatically detect fraudulent users and unnatural reviews in online review networks. They developed a scoring algorithm which computes scores for 3 types of objects: reviews (unnatural/natural), users (honest/fraud), and products (good/bad quality). FRAUDEAGLE is general and applicable to several types of review networks. It is also unsupervised which means that users do not require any prior knowledge or side information but can be used if it exists (L. Akoglu, R. Chandy & C. Faloutsos, 2013). This framework has also been used as part of our analysis.
 
@@ -48,6 +51,24 @@ product on which the review is posted. Content of non-reviews may contain questi
 All of the datasets are scrapped via the Amazon.com platform. They are mainly obtained using [my teammate's github repository](https://github.com/fatberryz/amazonreviews) as mentioned above. Using the base data generator and DVC pipeline, the data are pulled and obtained. Details of the dataset required for this use case are as shown in the table above.
 The dataset for the users’ review activity can only be obtained from the `reviewer_contributions` column from the Profiles dataset. The data is in a list of dictionaries and requires data manipulation to transform the data into a structured table.
 
+## 5.2. Review Activity Dataset
+![Fake Reviews](https://dl.dropboxusercontent.com/s/exdfdbmwqce90a0/reviewer_contribution.png?dl=0)
+
+The Review Activity dataset is obtained from the _reviewer_contributions_ column from Profiles dataset. As seen in figure above, The data is in a list of dictionaries and requires data manipulation to transform the data into a structured table. We are only required to extract 11 columns from this list of dictionaries. We managed to obtain 552,656 records in this dataset. The column extracted can be seen in table below.
+
+| Column | Description | 
+| ------------- | ------------- |
+| review_id | Unique Review identifier on Amazon |
+| acc_num | The account number who posted the review. |
+| asin | Unique product identifier on Amazon | 
+| sortTimestamp | The linux timestamp of the review posted | 
+| rating | Ratings of 1 to 5 star assigned with the review | 
+| helpfulVotes | The number of helpful votes associated with the review | 
+| title | The title of the review | 
+| text | The review’s text | 
+| images_posted | Number of images posted with the review | 
+| verifiedPurchase | If the review is a verified purchase, TRUE is assigned. Else, FALSE. | 
+
 # 6. Feature Engineering
 ## 6.1. Document Representation
 
@@ -80,12 +101,18 @@ Other than using the reviews' text as features for the model, frameworks from va
 For the full list of features engineered, please visit the [Fake Features Framework](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework) page. Below are some interesting examples for each of the features.
 
 ### 6.2.1. Review-Centric Features
+Review-centric features refer to information relating to the review. For the full list of review-centric features, you can refer to this [page](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework#review-centric-features). Most of the features are created using data wrangling or data manipulation techniques. However, sentiment analysis of the review as well as incentivized reviews are engineered using natural language processing techniques.
+
+For sentiment analysis, we used Vader Sentiment Analyzer. Vader is a lexicon and rule-based sentiment analysis tool that is specifically attuned to sentiments expressed in social media. The sentiment analysis can be used to be compared against the rating. For example, if a review is given 4 stars but has a very low compound score (which translates to a negative sentiment), this might indicate that the review might not be credible as the ratings given is not aligned with the sentiment score.
+
+For incentivized reviews, we did a fuzzy similarity technique which can match strings that may be slightly different in spelling or strings that contain a spelling mistake. It will return the matched string along with the score of the matched string. An example of incentivized reviews would be “I have received this product for a discount in exchange for my honest review”. One of the reasons why we wanted to create such a feature is because they are not credible reviews as they are not written based on the reviewers’ authentic experience. 
+
 ![Examples of Review-Centric Features](https://dl.dropboxusercontent.com/s/cuez0hursti15ih/review_centric_features.png?dl=0)
 
 Review-centric features refer to information relating to the review such as length of review and sentiment analysis (Barbado, Araque & A. Iglesias, 2019). Reviews are also evaluated if they are incentivized or are written based on a sample. An example of incentivized reviews would be “I have received this product for a discount in exchange for my honest review” (ReviewMeta, 2016b). How we identify sample reviews are based on the word, “sample” (ReviewMeta, 2016d). The reason why such features are engineered is because these reviews are not as credible as they are not written based on the reviewers’ authentic experience.
 
 ### 6.2.2. Reviewer-Centric Features
-Reviewer-Centric features consider information related to how users behave in a social network (Barbado, Araque & A. Iglesias, 2019). This features has 3 sub-components, personal, review activity & trust. 
+Reviewer-Centric features consider information related to how users behave in a social network (Barbado, Araque & A. Iglesias, 2019). This features has 3 sub-components, personal, review activity & credibilty/trust. 
 
 #### 6.2.2.1. Personal Information
 | Features | Definition |
@@ -96,23 +123,29 @@ Reviewer-Centric features consider information related to how users behave in a 
 | **One-Hit Wonders**  | users who have written one review (ReviewMeta, 2016e) |
 | **Single-Day Reviewers**  | users who have posted multiple reviews but have posted all of them in a single day (ReviewMeta, 2016e) |
 
-This is the first component of the reviewer-centric features, personal information. Personal information refers to the information related to the reviewers' profile, such as the self description written by the user (Barbado, Araque & A. Iglesias, 2019). Other examples of personal information are the ranking & badges found in the reviewers' profiles on Amazon. Features such as whether they are Brand Repeaters, Brand Loyalists, Brand Monogamists, One-Hit Wonders & Single-Day Reviewers are also included. The definitions of these features can be found in ReviewMeta.com. These features can quickly give us a sensing of the reviewers’ characteristic which might also contribute to whether a review is unnatural. For example, single-day reviewers are less credible because they haven’t shown a long term commitment to the reviewing platform. This lack of long-term commitment may be indicative that the reviewer is posting biased reviews (ReviewMeta, 2016e).  
+This is the first component of the reviewer-centric features, personal information. Personal information refers to the information related to the reviewers' profile, such as the self description written by the user (Barbado, Araque & A. Iglesias, 2019). Other examples of personal information are the ranking & badges found in the reviewers' profiles on Amazon. For the full list of reviewer-centric features for personal information, you can refer to this [page](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework#personal-information). All of the features are created using data wrangling or data manipulation techniques. Features such as whether they are Brand Repeaters, Brand Loyalists, Brand Monogamists, One-Hit Wonders & Single-Day Reviewers are also included. The definitions of these features can be found in ReviewMeta.com. These features can quickly give us a sensing of the reviewers’ characteristic which might also contribute to whether a review is unnatural. For example, single-day reviewers are less credible because they haven’t shown a long term commitment to the reviewing platform. This lack of long-term commitment may be indicative that the reviewer is posting biased reviews (ReviewMeta, 2016e).  
 
 #### 6.2.2.2. Review Activity
+The second component of the reviewer-centric features is about the users’ review activity. This component is interested in the way a user posts his reviews like number of verified reviews and number of reviews posted. For the full list of reviewer-centric features for review activity, you can refer to this [page](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework#review-activity). All of the features are created using data wrangling or data manipulation techniques. 
+
 ![Examples of Reviewer-Centric Features (Review Activity)](https://dl.dropboxusercontent.com/s/0brjdk1ykvbsosd/reviewer_centric_features%28review_activity%29.png?dl=0)
 
-This is the second component of the reviewer-centric features, the Review Activity which is related to the way the user posts his reviews (Barbado, Araque & A. Iglesias, 2019) like number of verified reviews and number of reviews posted. In this example, we can see that the distribution of verified reviews are normally distributed across the reviewers, centering about 7 and 12 verified reviews. This might increase the credibility of the reviews which was posted by the user as the user has been verified in purchasing the product
+Looking at the number of verified reviews a user would easily tell us who is more trustable as one would trust a user with a high number of verified reviews compared to another user with a low number of verified reviews. As seen in the above figure, the credibility of the review will be increased if the user has been verified in purchasing the products.
 
 #### 6.2.2.3. Credibility/Trust
+The last component of the review-centric features is the reviewers’ credibility or trust. This component aims at pointing out inconsistencies or abnormal behaviour in the user review activity. For the full list of reviewer-centric features for credibility/trust, you can refer to this [page](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework#credibilitytrust).  All of the features are created using data wrangling or data manipulation techniques.
+
 ![Examples of Reviewer-Centric Features (Trust)](https://dl.dropboxusercontent.com/s/1u01gldju39az1l/reviewer_centric_features%28trust%29.png?dl=0)
 
-This is the last component of the review-centric features, trust. Trust aims at pointing out inconsistencies or abnormal behavior in the user review activity (Barbado, Araque & A. Iglesias, 2019) like how similarity between the review posted and the product’s information. A feature called Reviewer Ease Score was also engineered as shown above. This is done by calculating the average rating from the reviewers’ past reviews. The higher the score, the easier to please the reviewer. In the screenshot shown in the right, we can observe that this reviewer always post a 1-star review. This indicates that this reviewer is difficult to please. Hence, the reviews which this reviewer has posted might not be trustable (ReviewMeta, 2016c). 
+A feature called Reviewer Ease Score was also engineered as shown above. This is done by calculating the average rating from the reviewers’ past reviews. The higher the score, the easier to please the reviewer. In the screenshot shown in the right, we can observe that this reviewer always post a 1-star review. This indicates that this reviewer is difficult to please. Hence, the reviews which this reviewer has posted might not be trustable (ReviewMeta, 2016c). 
 
 
 ### 6.2.3. Product-Centric Features
 ![Examples of Product-Centric Features](https://dl.dropboxusercontent.com/s/0vbkk68kq7p4ifj/product_centric_features.png?dl=0)
 
-Product-Centric features are information relating to product information such as name, price and description (Kumar & Khattak, 2018). Other features such as looking into the distribution of One-Hit Wonder for each product are also included. For example,  if a product has a high percentage of One-Hit Wonders, it might indicate that there is review manipulation occurring (ReviewMeta, 2016e).
+Product-Centric features are features relating to product information. For the full list of reviewer-centric features for credibility/trust, you can refer to this [page](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Fake-Features-Framework#product-centric-features). All of the features are created using data wrangling or data manipulation techniques. 
+
+These features could help to indicate there are signs of review manipulation occurring if the distribution for a product is too high. For example,  if a product has a high percentage of One-Hit Wonders, it might indicate that there is review manipulation occurring. This is because the reviews are mainly posted by accounts which have only posted once. These accounts could be fake or “bot” accounts.
 
 
 # 7. Labelling Dataset
@@ -127,10 +160,6 @@ For this use case, a rule-based approach was used to manually label the dataset.
 
 ![Examples of Dataset (Labelled) ](https://dl.dropboxusercontent.com/s/fdj87xplqzwxbax/labelling_dataset_example.png?dl=0)
 
-![Distributions of Labels ](https://dl.dropboxusercontent.com/s/2mtv7924iag7t6z/labels_distribution.png?dl=0)
-
-Out of 80,000 records which we have scrapped from Amazon, we only managed to label 1,900 of them as natural or unnatural reviews. About 76% of the 1,900 records are labelled as natural while the remaining 24% are labelled as unnatural.
-
 # 8. Identifying Unnatural Reviews
 ## 8.1. Anomaly Detection Models
 | Type of Model | sklearn | PyOD |
@@ -143,25 +172,21 @@ Out of 80,000 records which we have scrapped from Amazon, we only managed to lab
 
 Various anomaly detection models were experimented from sklearn & [Python Outlier Detection (PyOD)](https://github.com/yzhao062/pyod). All features which have been engineered are used and normalized before fitting into the respective models. More details about the models experimented can be found in the [Anomaly Detection Models](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Anomaly-Detection-Models) page.
 
-## 8.2. Motivation for Using Anomaly Detection Models
-In the business world, the application of these techniques to fraud detection is of a special interest, driven by the great losses companies endure because of such fraudulent activities (A. Vasarhely & Issa, 2011).
-Furthermore, the hypothesis is that anomalies only occur very rarely in the data, and their features differ from the normal instances significantly. Similar to the outliers in Gaussian distribution where anomalies are the data points which are far away from the mean of the population. A subfield of machine learning focused on this problem is referred to as one-class classification (Zhang, 2020).
-
-## 8.3. Model Pipeline
+## 8.2. Model Pipeline
 ![Model Pipeline ](https://dl.dropboxusercontent.com/s/cszkw16bfhxs6c8/model_pipeline.png?dl=0)
 
-Above diagram shows how the dataset is being fitted into the model for training.
+Anomaly Detection is a subfield of machine learning referred to as one-class classification (Zhang, 2020). One-Class Classification refers to fitting a model on the 'normal' data and predicting whether new data is normal or an outlier/anomaly. Typically, there are two classes. The negative class are usually normal or the inlier while the positive class is the anomaly or the outlier. The definitions of the classes are interchangeable. One-Class Classification is most suited for those tasks where the positive cases don’t have a consistent pattern or structure in the feature space (Brownlee, 2020).
 
-To summarized, the steps taken to train and evaluate the models are as follows:
-1) The dataset should consists of both labelled (Unnatural & Natural) & unlabeled reviews.
-2) The dataset would be split into training and testing data. The training data should only contain information about one class and only a small portion of the training data would be used as test dataset for evaluation. This is to allow the model to be trained to identify patterns of that one class. In this use case, data points from the natural reviews are fitted into the model. Hence, when a new data point is introduced to the model, and if that data point does not belong to the training class, it will be classified as 'anomaly' or 'outlier'.
-3) Evaluation of the model is based on natural & unnatural reviews, not on the unlabeled data. F1 score, recall and precision are used as evaluation metrics.
+Figure 4.16 shows how the dataset is being fitted into the model for training, testing and evaluation.
 
+Initially, the dataset would consist of both labelled (Unnatural & Natural) & unlabeled reviews.
 
-## 8.4. Baseline Model Performance
+Next, the dataset would be split into training and testing data. The training data should only contain information about one class and only a small portion of the training data would be used as a test dataset for evaluation. This is to allow the model to be trained to identify patterns of that **one class** but still keep a small sample in our test set to conduct evaluation. In this use case, data points from the natural reviews are fitted into the model. Hence, when a new data point is introduced to the model, and if that data point does not belong to the training class, it will be classified as 'anomaly' or 'outlier'.
+
+Lastly, evaluation of the model is based on natural & unnatural reviews (based on what we have labelled, not on the unlabeled data). F1 score, recall and precision are used as evaluation metrics.
+
+## 8.3. Baseline Model Performance
 ![Baseline Model Performance ](https://dl.dropboxusercontent.com/s/nxcpvh3cvwj1cdm/baseline_model_evaluation.png?dl=0)
-
-After training and evaluating all the models mentioned in [Section 7.1.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#71-anomaly-detection-models), we analyzed the results.
 
 | Model | F1 | Precision | Recall | Execution Time |
 | ------------- | ------------- | ------------- | ------------- |------------- |
@@ -173,20 +198,19 @@ After training and evaluating all the models mentioned in [Section 7.1.](https:/
 | Local Outlier Factor (PYoD) | 0.18  | 0.25 | 0.14 | 00:42:45 |
 | One-Class Support Vector Machine (PYoD) | **0.23** | **0.29** | **0.19** | 00:22:04 |
  
-Based on the result, the best baseline model is the One-Class Support Vector Machine (OCSVM). It achieved an F1 of 0.22, Precision of 0.29 & Recall of 0.19. The results were unsatisfactory and there is a need to improve the score. Since OCSVM has the best performance out all of the models, efforts to improve the score were focused to this model.
+A total of 1,900 data points were labelled. Out of 1,900 data points, about 75% of the reviews were labelled as “natural” reviews while the remaining 25% were labelled as “unnatural” reviews. 
 
-## 8.5. Final Model Performance
-![Full Overview of Labels ](https://dl.dropboxusercontent.com/s/ne6bjwldfy4thx2/labels_distribution_full.png?dl=0)
+20% of the natural reviews are set aside for evaluation purposes. Therefore, only 1120 natural reviews were fitted into the model for training. The test dataset has 740 reviews, 250 are natural reviews while 500 reviews are unnatural.
 
-Previously, the model was only trained with 1,900 records. The above diagram shows the full distribution of the labels used for the dataset. Around 3% of the entire dataset is labelled so there might be a lack of training samples for the model to learn more about the pattern. Using the same rules shared in [Section 7.](https://github.com/delinhquent/unnatural-reviews-detector/wiki/Methodology-for-Unnatural-Reviews-Detector#7-labelling-dataset), 100 more records were labelled. The model was then re-trained has an improved F1 score of 0.38. This shows that the training size might be too small and was not a true representative of the feature distribution of the dataset.
+Based on the result, the best baseline model is the One-Class Support Vector Machine (OCSVM). It achieved an F1 of 0.22, Precision of 0.29 & Recall of 0.19. The results were unsatisfactory and there is a need to improve the score. Since OCSVM has the best performance out of all of the models, efforts to improve the score were focused on this model.
+
+
+## 8.4. Final Model Performance
+We hypothesized that one potential root cause for such poor baseline performance could be due to insufficient training samples. As the model was trained with around 1,120 training samples, it might not be sufficient enough to recognize unseen patterns and could potentially misclassify unseen patterns of “natural” reviews as “unnatural” reviews. To confirm this hypothesis, we labelled another 100 data points and the F1, Precision and Recall scores have improved to 0.379, 0.369 and 0.39 respectively.
+
+Synthetic Minority Oversampling TEchnique (SMOTE) was used as a data augmentation technique to create more training samples for the model. SMOTE is a technique in which the minority class is over-sampled by creating 'synthetic' examples rather than by over-sampling with replacement. Synthetic examples are generated in a less application-specific manner, by operating in “feature space” rather than 'data space' (V. Chawla, W. Bowyer, O. Hall & W. Philip, 2002).
 
 ![Final Model Performance ](https://dl.dropboxusercontent.com/s/807h05ox9oxasi1/final_model_evaluation.png?dl=0)
-
-To avoid introducing more human biasness into the model, Synthetic Minority Oversampling TEchnique (SMOTE) was used as a data augmentation technique to create more training samples for the model. This has proven to be effective as various number of training samples were created and experimented. 
-
-![Full Overview of Labels ](https://dl.dropboxusercontent.com/s/qhp00fadr4u9sop/smote.png?dl=0)
-
-SMOTE is a technique in which the minority class is over-sampled by creating 'synthetic' examples rather than by over-sampling with replacement. Synthetic examples are generated in a less application-specific manner, by operating in “feature space” rather than 'data space' (V. Chawla, W. Bowyer, O. Hall & W. Philip, 2002).
 
 | Training Sample Size | F1 | Precision | Recall | Execution Time |
 | ------------- | ------------- | ------------- | ------------- |------------- |
@@ -197,9 +221,12 @@ SMOTE is a technique in which the minority class is over-sampled by creating 'sy
 | 80,000 |  0.714 | 0.769 | 0.667 | 02:40:48 |
 | 100,000 | **0.716**  | 0.770 | **0.67** | 03:17:18 |
 
-A range of training sample size were created and experimented with the model (20,000, 40,000, 80,000 and 100,000). Based on the diagram above, 20,000 training samples would be required to train a good and effective model as there are no significant changes in F1, Precision and Recall score as we gradually increased the training sample size
+A range of training sample sizes (20,000, 40,000, 80,000 and 100,000) were created and experimented with the model. Based on the diagram above, 20,000 training samples would be required to train a good and effective model as there are no significant changes in F1, Precision and Recall score as we gradually increased the training sample size.
 
+## 8.5. Feature Importance
 ![Feature Importance ](https://dl.dropboxusercontent.com/s/8lqx9dnsaweqkfb/feature_importance.png?dl=0)
+
+To understand what features are relevant to the output of the final OCSVM model, we fitted the dataset along with its output into a Random Forest algorithm.
 
 The above diagram shows the top 10 features which are has the highest contribution to the model's output. For review-centric features, the number of words used, the number of helpful votes and the sentiment of the reviews highly influenced the model's decision on determining whether a review is natural or unnatural. For profile-centric features, the average helpful votes received by the reviewer, the badges obtained by the reviewer, the proportion of reviews posted on the same day as well as the reviewers' ranking plays a significant role to the model's output. For product-centric features, the total number of reviews and total number of never-verified reviewers contributes significantly to the model's output.
 
@@ -221,62 +248,80 @@ This set of heuristics can be changed depending on what the business values and 
 # 10. Interesting Findings & Recommendations
 ## 10.1. Interesting Findings
 
-After getting the results from the model, an investigation to discover which reviewers are contributing unnatural reviews, what are the common characteristics between these reviewers & what is their posting behavior was conducted to determine if these reviewers or reviews are indeed unnatural.
+Using the dataset and model, we would like to answer the following questions:
+1. What are the common characteristics between suspicious reviewers?
+2. What is their posting behaviour?
+3. Who are the key influencers in a suspicious reviewer network?
+
 ### 10.1.1. Distribution of Suspicious Reviewers
 
 ![Proportion of Suspicious Reviewers ](https://dl.dropboxusercontent.com/s/j8ma7vdepu5egej/suspicious_reviewers_proportion.png?dl=0)
 
-18% of the reviewers are indicated as suspicious and will be focused on to investigate further. Suspicious reviewers are reviewers who posted more than 1 unnatural reviews as deemed by the model. As one of our investigation tasks is to visualize the connections between the suspicious reviewers via network analysis, there is a need to reduce the number of reviewers before generating the network as the number of reviewers in the dataset is too high (12,298 reviewers).
+Suspicious reviewers are defined as reviewers who posted more than 1 unnatural review as deemed by the model. About 18% of the reviewers are indicated as suspicious and will be focused on to investigate further. 
 
-Fraud Eagle Scoring algorithm is used and reviewers who have anomalous score higher than 0.9 were retained, lowering the number to 223 reviewers. The aim of Fraud Eagle is finding fraudsters and fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
+As one of our investigation tasks is to visualize the connections between the suspicious reviewers via network analysis, there is a need to reduce the number of reviewers before generating the network as the number of reviewers in the dataset is too high (12,298 reviewers).
+
+Fraud Eagle Scoring algorithm is used and reviewers who have anomalous scores higher than 0.9 were retained, lowering the number to 1946 reviewers. The aim of Fraud Eagle is to find fraudsters and the fake reviews given by them. The Fraud Eagle algorithm assumes that the review data are represented in a bipartite graph. This bipartite graph has two kinds of nodes; reviewers and products. One reviewer node and one product node are connected if the reviewer posts a review to the product. In other words, an edge in the graph represents a review. Each review has a rating score and is normalized into a range between 0 and 1 (L. Akoglu, R. Chandy & C. Faloutsos, 2013).
 
 
 ### 10.1.2. Profiles of Suspicious Reviewers
 
 ![Features of Reviewers in Clusters ](https://dl.dropboxusercontent.com/s/fslnkbmn1wo79gd/suspicious_reviewers_clusters_characteristics.png?dl=0)
 
-From the above diagram, all of the reviewers are neither brand monogamists, loyalist nor repeats. Furthermore, they do not have any verified purchases in their review history. These characteristics show signs of potential brand haters with malicious intent. A network will be generated to investigate further.
+The figure above shows that all of the reviewers are neither brand monogamists, loyalists nor repeats. Furthermore, they do not have any verified purchases in their review history. These characteristics show signs of red flags as they could be potential brand haters with malicious intent. A network will be generated to investigate further.
 
-# 10.1.3. Network Analysis of Suspicious Reviewers
+### 10.1.3. Posting Behavior of Suspicious Reviewers
+![Reviewers Network ](https://dl.dropboxusercontent.com/s/m1fa34jysm18iro/suspicious_reviewers_time_series.png?dl=0)
 
-![Reviewers Network ](https://dl.dropboxusercontent.com/s/y772tdw4fei4ba3/suspicious_reviewers_network.png?dl=0)
+A time-series analysis is plotted to understand the suspicious reviewers’ posting behavior. There have been a couple of spikes in recent years and the number of suspicious reviews has been increasing. In the above figure, there are two peaks which coincidentally happened to fall on Amazon Prime Day. Amazon Prime Day refers to a Black Friday-like discount day that provides members-only access to special deals for Amazon Prime customers. Amazon Prime Day typically occurs each summer on the second Tuesday in July (Stroud, n.d.). 
 
-Suspicious reviewers are connected to one another if they have reviewed 2 or more products in common. Above diagram shows a network which mostly comprises of two types of nodes, blue and red. Red nodes indicates a few common reviews with one another, less than or equals to average number of common reviews. Blue nodes indicates multiple common reviews with one another, more than average number of common reviews. Blue nodes might be masterminds behind the unnatural reviews.
+![Reviewers Network ](https://dl.dropboxusercontent.com/s/5ymob6mezfir40i/suspicious_reviewers_stats.png?dl=0)
 
-# 10.1.4. Time Series Analysis of Reviews Posted
+During the last five peaks, we discovered that the reviews are usually given with 1 or 2 star ratings. These reviews also mostly received 1 to 3 helpful votes. This showed signs of manipulation as these reviewers are giving poor ratings and are not seen as credible in the perspective of other reviewers.
 
-![Reviewers Time Series ](https://dl.dropboxusercontent.com/s/m1fa34jysm18iro/suspicious_reviewers_time_series.png?dl=0)
+### 10.1.4. Network Analysis of Suspicious Reviewers
 
-A time-series analysis was then conducted to analyze how the two types of nodes are posting their reviews for the past three years. There are not much activity for the blue nodes which could indicate that this accounts might be legitimate accounts and the users are afraid of having their accounts getting banned. However, based on the red nodes, a spike in June 2018, July 2019 and July 2020 can be observed. These spikes happens to fall around Amazon Prime Day. Amazon Prime Day refers to a Black Friday-like discount day that provides members-only access to special deals for Amazon Prime customers. Amazon Prime Day typically occurs each summer on the second Tuesday in July (Stroud, n.d.). On the other hand, there is not much activity happening for the blue nodes.
+A network made up of suspicious reviewers who used similar language or terminology in their reviews was created to investigate if there are signs of relationship or collaboration. Such collaborations could be copying and pasting each other’s review and passing it off as their own. 
 
-This finding is in line with Fakespot which is a New York-based startup that tracks fraudulent reviews on Amazon and other e-commerce sites. They also found that fake, promotional, paid, or otherwise inauthentic reviews has constantly been increasing from 2017 to 2018 (Z. Morris, 2019). Hence, L'Oréal could pay more attention when Amazon Prime Day is getting closer.
+Nodes refer to the suspicious reviewers. The size of the nodes refers to the number of connections each nodes have. The edges are created if there are similar languages or terminology used between users. A fuzzy similarity was calculated to determine if the reviews are similar to one another. The fuzzy similarity score is between 0 and 1. If the similarity score returned is more than or equals to 0.85, we would deemed that the reviews are similar. As the network was too huge to process, we decided to only keep edges which have at least 10 similar reviews.
 
-# 10.1.5. Ratings Given by Suspicious Reviewers during Amazon Prime Day
+This network is an undirected graph. In an undirected graph, influencers are typically identified using 3 common centrality scores - degree centrality, closeness centrality and betweenness centrality. Network visualization is generated for each centrality score and the colors in each network visualization will reflect the respective centrality scores.
 
-![Red Nodes' Statistics ](https://dl.dropboxusercontent.com/s/5ymob6mezfir40i/suspicious_reviewers_stats.png?dl=0)
+#### 10.1.4.1. Degree Centrality
+![Reviewers Network ](https://dl.dropboxusercontent.com/s/5vc9qcv5zj9ztmb/suspicious_reviewers_network%20%28degree%29.png?dl=0)
 
-The above table shows the total stars given, number of reviews, average stars given, minimum stars given and maximum starrs given by the red nodes during June 2018, July 2019 and July 2020 respectively. The stars given were negative as they mainly consists of 1 and 2 stars. This further support that these reviewers could be potential brand haters with malicious intents. These reviewers could be "bot" or "fake" accounts as they could be hired by L'Oréal's competitors to demote false reputation of L'Oréal.
+The first centrality score is the degree centrality which is simply a count of how many social connections or edges it has (Golbeck, 2015). In this context, a node with high degree centrality would simply mean that the node has lots of connections in the network. Degree centrality does not tell us much information other than the number of connections a node has. For example, there could be two nodes in a network where one is located near the heart of the network while the other is located far off on the edge of the network. They could have the same degree centrality score. However, the role which they play in the network could be very different. Therefore, degree centrality might not be a good metric to identify key influencers in the network. 
 
-# 10.1.6. Products Posted by Suspicious Reviewers during Amazon Prime Day
+#### 10.1.4.2. Closeness Centrality
+![Reviewers Network ](https://dl.dropboxusercontent.com/s/3l51y2r880xtiie/suspicious_reviewers_network%20%28closeness%29.png?dl=0)
 
-![Products Posted by Suspicious Reviewers during Amazon Prime Day](https://dl.dropboxusercontent.com/s/00v9f87qdpkugbs/unnatural_reviews_products.png?dl=0)
+The second centrality score is the closeness centrality which refers to how close a node is to all other nodes in the network. It can also be regarded as a measure of how fast it will take to spread information to all other nodes. If a node has high closeness centrality, it is in a position, with its relationships, to spread information quickly (Golbeck, 2013). In this context, nodes with high closeness centrality could be key influencers who encourage other nodes to also copy and paste their reviews. Hence, these people can be important influencers of the network.
 
-The bar chart shows the number of unnatural reviews posted for each product over 2018, 2019 and 2020. The table shows the ranking of the products in terms of reviews during 2018, 2019 and 2020. There are two key observations which can be deduced from the above diagrams. The first observation is that the number of unnatural reviews posted during 2019 and 2020 happens to be top 10 in review ranking in their respective years. This further supports that L'Oréal could indicate be facing an attack by their competitors to demote their reputation. The second observation is that the Revitalift series seems to be under attack recently. However, it is still too quick to conclude that these reviews are indeed unnatural.
+#### 10.1.4.3. Betweenness Centrality
+![Reviewers Network ](https://dl.dropboxusercontent.com/s/bxzbcjpyh01f3rh/suspicious_reviewers_network%20%28betweeness%29.png?dl=0)
 
-
-# 10.1.7. Reviews Posted by Suspicious Reviewers during Amazon Prime Day
-
-![Reviews Posted by Suspicious Reviewers during Amazon Prime Day](https://dl.dropboxusercontent.com/s/h16hjsyg5r35ffb/suspicious_reviewers_wordcloud.png?dl=0)
-
-Each word cloud represents a product from 2018, 2019 or 2020. Each row represents a product and each column represent 2018, 2019 and 2020 respectively. A quick observation is that most of the reviews seem to suggest that the products seemed to have defects which leads to its poor star rating. However, there is still a need to investigate further and confirm if these products truly have defects during these periods. This can also be leveraged by the other [use case](ttps://github.com/junronglau/product-defects-identificatio) where we try to identify defects amongst the reviews. 
-
-However, there is only 1 product (L'Oréal Paris Revitalift Moisturizer Hyaluronic) which seems suspicious as it only mentioned not to waste money on this product but did not specify any reasons to support this statement. Therefore, these reviews could indeed be unnatural.
+The last centrality score is the betweenness centrality which is a widely used measure that captures a person's role in allowing information to pass from one part of the network to the other (Golbeck, 2015). This also represents a node’s ability to make connections to other groups or communities in the network. This also means that betweenness centrality will help us identify individuals who play a “bridge spanning” role in a network. In this context, nodes with high betweenness centrality could be key influencers who other nodes will rely upon to copy and paste their reviews. In fact, if nodes with high betweenness centrality are removed from the network, the nodes who are connected to them would be entirely disconnected from the network. Hence, these people can be important influencers of the network.
 
 
-## 10.2. Recommendations to Take Against Suspicious Reviewers
-![Recommendations ](https://dl.dropboxusercontent.com/s/a8b3t4yu1m85gvu/recommendations.PNG?dl=0)
+## 10.2. Recommendations
+### 10.2.1. Recommendations for Suspicious Reviewers
+Some recommendations of actions which L’Oréal could take if they confirmed that there is solid evidence to support that there are suspicious reviews or reviewers. L’Oréal can report to Amazon or take legal action. A more preemptive way would be to work closely with Amazon to mitigate against suspicious reviews when detected early. This could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
 
-After analyzing the reviews and confirming that the reviews are unnatural, actions could be taken against the reviews or reviewers. Some recommendations of actions which can be taken could be to report these suspicious reviewers or reviews to Amazon. If it is possible to identify who is responsible, legal lawsuit can be taken. Working closely with Amazon to mitigate against unnatural reviews when detected early is also another possibility as this could potentially prevent negative experiences and increase the likelihood of legitimate positive reviews (Dalpiaz, 2020).
+### 10.2.2. Recommendations for Suspicious Reviewers
+Using closeness and betweenness centrality to identify key influencers in the network, L’Oréal is able to take 2 possible actions.
+
+#### 10.2.2.1. Eliminating High Betweenness Influencers
+![Error Analysis ](https://dl.dropboxusercontent.com/s/7it2cba8yt12cmd/top10_betweenness.PNG?dl=0)
+
+The first possible action is to eliminate key influencers who have high betweenness centrality especially those who have been posting negative reviews for L’Oréal’s products. Negative reviews have negative impacts for L’Oréal such as demoting their online brand reputation and could also potentially impact their sales on Amazon negatively. As these are negative impacts for L’Oréal, L’Oréal  would want to try and curb or reduce these negative impacts quickly. Hence, nodes with high betweenness centrality would be the perfect choice to target to achieve this desirable outcome as other nodes tend to rely upon these nodes to copy and paste their reviews. 
+
+It will be a difficult task to try and eliminate all nodes with high betweenness centrality especially those who are serving as bridges in the network. By trying to eliminate all those users who are acting as a bridge in the network, the network will slowly be divided into multiple communities within the network. By having multiple communities in the network, the spread of negative reviews will be reduced as users can now only copy and paste each other’s reviews within their communities, not within the network. This will help L’Oréal to contain the collaboration network. The above figure shows the top 10 users with high betweenness centrality scores who L’Oréal can target to take action against.
+
+#### 10.2.2.2. Collaborating or Partnering with High Closeness Influencers
+![Error Analysis ](https://dl.dropboxusercontent.com/s/hqqz4culgy6mr84/top10_closeness.PNG?dl=0)
+
+The second possible action is to leverage on key influencers who have high closeness centrality scores to spread positive reviews for their products. By spreading positive reviews for their products, there will be a positive impact for L’Oréal such as improving their online brand reputation and could also potentially improve their sales on Amazon. As these are positive impacts for L’Oréal, L’Oréal  would want to have this positive impact to spread quickly. Hence, nodes with high closeness centrality would be the perfect choice to target to achieve this desirable outcome. The above figure shows the top 10 users with high closeness centrality scores who L’Oréal can collaborate with.
+
 
 # 11. Error Analysis
 ![Error Analysis ](https://dl.dropboxusercontent.com/s/2uf5zjz9xcf3vkp/error_analysis.PNG?dl=0)
